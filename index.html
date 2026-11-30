@@ -71,6 +71,9 @@
   .btn-action:hover { background: var(--action); color: #000; box-shadow: 0 0 15px var(--action); }
   .btn-secondary { border-color: var(--muted); color: var(--muted); }
   .btn-secondary:hover { background: var(--muted); color: #000; box-shadow: 0 0 10px var(--muted); }
+  .menu-btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.4rem 0.9rem; font-family: var(--font-mono); cursor: pointer; text-decoration: none; font-size: 0.9rem; margin: 0.25rem 0.5rem 0.25rem 0; border-radius: 3px; }
+  .menu-btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
+  .menu-btn .hotkey { color: var(--accent); font-weight: bold; margin-right: 0.3rem; }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 1rem; }
   header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 0.5rem 0; }
   .nav-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
@@ -141,10 +144,10 @@
 
       <div class="menu-box">
         <h3>Main Menu</h3>
-        <div class="menu-item"><a class="btn" href="bbs/index.html"><kbd>R</kbd>ead Messages</a> &nbsp; <a class="btn" href="contact/index.html"><kbd>P</kbd>ost Message</a> &nbsp; <a class="btn" href="mailto:drmccluer@gmail.com"><kbd>E</kbd>mail Sysop</a></div>
-        <div class="menu-item"><a class="btn" href="write-ups/index.html"><kbd>F</kbd>ile Library</a> &nbsp; <a class="btn" href="contact/index.html"><kbd>U</kbd>pload File</a> &nbsp; <a class="btn" href="write-ups/index.html"><kbd>D</kbd>ownload File</a></div>
-        <div class="menu-item"><a class="btn" href="contact/index.html"><kbd>C</kbd>hat (Sysop)</a> &nbsp; <a class="btn" href="index.html"><kbd>G</kbd>oodbye (Logoff)</a></div>
-        <div class="menu-item"><a class="btn" href="about/index.html"><kbd>S</kbd>ysop Info</a> &nbsp; <a class="btn" href="write-ups/index.html"><kbd>L</kbd>ist Users</a> &nbsp; <a class="btn" href="write-ups/index.html"><kbd>N</kbd>ews</a></div>
+        <div class="menu-item"><a class="menu-btn" href="bbs/index.html"><span class="hotkey">R</span>ead Messages</a> <a class="menu-btn" href="contact/index.html"><span class="hotkey">P</span>ost Message</a> <a class="menu-btn" href="mailto:drmccluer@gmail.com"><span class="hotkey">E</span>mail Sysop</a></div>
+        <div class="menu-item"><a class="menu-btn" href="write-ups/index.html"><span class="hotkey">F</span>ile Library</a> <a class="menu-btn" href="contact/index.html"><span class="hotkey">U</span>pload File</a> <a class="menu-btn" href="write-ups/index.html"><span class="hotkey">D</span>ownload File</a></div>
+        <div class="menu-item"><a class="menu-btn" href="contact/index.html"><span class="hotkey">C</span>hat (Sysop)</a> <a class="menu-btn" href="index.html"><span class="hotkey">G</span>oodbye (Logoff)</a></div>
+        <div class="menu-item"><a class="menu-btn" href="about/index.html"><span class="hotkey">S</span>ysop Info</a> <a class="menu-btn" href="write-ups/index.html"><span class="hotkey">L</span>ist Users</a> <a class="menu-btn" href="write-ups/index.html"><span class="hotkey">N</span>ews</a></div>
       </div>
 
       <div class="bulletin" onclick="location.href='write-ups/index.html';" style="cursor:pointer;">
@@ -164,10 +167,6 @@
         <div class="info-card">
           <span class="val">San Francisco, CA</span>
           <span class="lbl">Location</span>
-        </div>
-        <div class="info-card">
-          <span class="val">2400 baud</span>
-          <span class="lbl">Connection Speed</span>
         </div>
       </div>
 
