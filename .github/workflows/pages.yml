@@ -62,6 +62,17 @@ jobs:
   # Example targets: Render, Railway, Fly.io, Heroku, VPS (SSH), Docker Hub,
   # AWS ECS, Google Cloud Run, Azure Container Apps, etc.
   #
+  # How to add a backend later:
+  # 1. Uncomment the setup/build steps above (Node.js example shown).
+  # 2. Add a new job (e.g., deploy-backend) for your backend platform:
+  #    - Render / Railway / Fly.io: Add their CLI deploy step with an API key secret.
+  #    - VPS: Add an SSH step (appleboy/ssh-action) to pull and restart your service.
+  #    - Docker: Build and push an image, then deploy it.
+  # 3. Add secrets in GitHub -> Settings -> Secrets and variables -> Actions:
+  #    - BACKEND_API_KEY, SSH_PRIVATE_KEY, DOCKER_PASSWORD, etc.
+  # 4. GitHub Pages is static-only — it serves HTML/CSS/JS. A backend (API, database,
+  #    etc.) needs a separate host.
+  #
   # - name: deploy-backend
   #   needs: deploy
   #   runs-on: ubuntu-latest
@@ -69,16 +80,3 @@ jobs:
   #     - uses: actions/checkout@v4
   #     - run: echo "Add your backend deploy steps here"
   # --------------------------------------------------------------------------
-
----
-
-## How to add a backend later
-
-1. **Uncomment the setup/build steps** in the `deploy` job above (Node.js example shown).
-2. **Add a new job** (e.g., `deploy-backend`) for your backend platform:
-   - **Render / Railway / Fly.io**: Add their CLI deploy step with an API key secret.
-   - **VPS**: Add an SSH step (`appleboy/ssh-action`) to pull and restart your service.
-   - **Docker**: Build and push an image, then deploy it.
-3. **Add secrets** in GitHub → Settings → Secrets and variables → Actions:
-   - `BACKEND_API_KEY`, `SSH_PRIVATE_KEY`, `DOCKER_PASSWORD`, etc.
-4. **GitHub Pages is static-only** — it serves HTML/CSS/JS. A backend (API, database, etc.) needs a separate host.
