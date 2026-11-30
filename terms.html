@@ -29,21 +29,42 @@
   .back:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
   .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
   .prompt { color: var(--action); font-weight: bold; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 1.5rem; max-width: 700px; margin: 0 auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); opacity: 0; transition: opacity 0.5s ease; }
+  .terminal.booted { opacity: 1; }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="prompt-line">
-    <span class="prompt">DOUGLAS-BBS&gt;</span> terms<span class="cursor" style="display:inline-block;width:8px;height:1rem;background:var(--ink);animation:blink 1s infinite;vertical-align:middle;"></span>
+  <div class="terminal">
+    <div class="prompt-line">
+      <span class="prompt">DOUGLAS-BBS&gt;</span> terms<span class="cursor" style="display:inline-block;width:8px;height:1rem;background:var(--ink);animation:blink 1s infinite;vertical-align:middle;"></span>
+    </div>
+    <style>
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+    <h1>Terms of Use</h1>
+    <p>The write-ups and reports on this BBS are for educational and informational purposes only. They document security assessments and lab findings; they are not professional security advice. All assessments described were performed in authorized lab or classroom environments.</p>
+    <p>By using this BBS, you agree not to post illegal content, phreaking tips, or anything that violates local laws. The sysop reserves the right to delete any account and remove any message without notice.</p>
+    <p>All content is provided "as is" without warranty of any kind.</p>
+    <a class="back" href="../index.html">&lt; Back to Main Menu</a>
   </div>
-  <style>
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-  </style>
-  <h1>Terms of Use</h1>
-  <p>The write-ups and reports on this BBS are for educational and informational purposes only. They document security assessments and lab findings; they are not professional security advice. All assessments described were performed in authorized lab or classroom environments.</p>
-  <p>By using this BBS, you agree not to post illegal content, phreaking tips, or anything that violates local laws. The sysop reserves the right to delete any account and remove any message without notice.</p>
-  <p>All content is provided "as is" without warranty of any kind.</p>
-  <a class="back" href="../index.html">&lt; Back to Main Menu</a>
 </div>
+
+<script>
+  function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+  async function runBoot() {
+    const terminal = document.querySelector('.terminal');
+    await sleep(400);
+    terminal.classList.add('booted');
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    runBoot();
+  });
+</script>
 </body>
 </html>

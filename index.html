@@ -24,18 +24,33 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--action); text-decoration: underline; }
   h1, h2, h3 { color: var(--ink); }
+  h1 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
+  h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin: 1rem 0 0.5rem; }
   .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.8rem; white-space: pre; line-height: 1; }
   .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 1000px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; }
-  .term-header { background: #000; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
-  .term-title { color: var(--accent); letter-spacing: 2px; }
-  .term-status { color: var(--muted); font-size: 0.8rem; }
-  .term-body { padding: 1.5rem; }
+  @keyframes typeFromLeft {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 1000px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; opacity: 0; transition: opacity 0.5s ease; }
+  .terminal.booted { opacity: 1; }
+  .term-header { background: #000; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--accent); letter-spacing: 2px; }
+  .term-body { padding: 1.5rem; position: relative; overflow: hidden; }
+  .boot-overlay { position: absolute; inset: 0; background: #050505; z-index: 10; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; }
+  .boot-text { color: var(--ink); font-family: var(--font-mono); white-space: pre; line-height: 1.4; font-size: 0.9rem; text-align: left; max-width: 600px; }
+  .boot-line { margin: 0.4rem 0; }
+  .boot-cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; margin-left: 2px; }
   .ansi-banner { font-family: var(--font-mono); color: var(--accent); font-size: 0.65rem; line-height: 1; white-space: pre; margin: 1rem 0; }
   .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
   .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
-  .menu-box { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 1rem 0; }
+  .menu-box { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 1rem 0; opacity: 0; animation: fadeIn 0.6s ease forwards; }
+  .menu-box:nth-child(2) { animation-delay: 0.2s; }
+  .menu-box:nth-child(3) { animation-delay: 0.4s; }
   .menu-box h3 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin-top: 0; font-size: 1rem; }
   .menu-item { display: block; margin: 0.35rem 0; padding: 0.2rem 0; }
   .menu-item kbd { background: #050505; border: 1px solid var(--border); color: var(--accent); padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.5rem; font-size: 0.9rem; }
@@ -44,7 +59,10 @@
   .bulletin h3 { color: var(--accent); margin-top: 0; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
   .bulletin p { color: #cccccc; font-size: 0.9rem; margin: 0.5rem 0; }
   .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
-  .info-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; text-align: center; }
+  .info-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; text-align: center; opacity: 0; animation: fadeIn 0.6s ease forwards; }
+  .info-card:nth-child(2) { animation-delay: 0.2s; }
+  .info-card:nth-child(3) { animation-delay: 0.4s; }
+  .info-card:nth-child(4) { animation-delay: 0.6s; }
   .info-card .val { color: var(--ink); font-size: 1.3rem; font-weight: bold; display: block; margin-bottom: 0.25rem; }
   .info-card .lbl { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
   .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.4rem 1rem; font-family: var(--font-mono); cursor: pointer; text-decoration: none; font-size: 0.9rem; }
@@ -60,7 +78,7 @@
   .logo span { color: var(--accent); }
   nav a { color: var(--ink); margin-left: 1.25rem; font-size: 0.85rem; }
   nav a:hover { color: var(--accent); }
-  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); opacity: 0; animation: fadeIn 0.8s ease forwards; animation-delay: 0.8s; }
   footer a { color: var(--muted); }
   footer a:hover { color: var(--accent); }
   .stats-line { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0; border-top: 1px solid var(--border); padding-top: 0.5rem; }
@@ -95,6 +113,11 @@
     </div>
 
     <div class="term-body">
+      <div class="boot-overlay" id="bootOverlay">
+        <div class="boot-text" id="bootText"></div>
+        <div class="boot-cursor"></div>
+      </div>
+
       <div class="ansi-banner">
  ___           ___           ___           ___           ___           ___
 /\  \         /\  \         /\  \         /\  \         /\  \         /\  \
@@ -179,6 +202,45 @@
   setInterval(() => {
     callerEl.textContent = ++caller;
   }, 5000);
+
+  // Boot sequence
+  async function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+  async function typeText(element, text, speed = 40) {
+    for (let i = 0; i < text.length; i++) {
+      element.textContent += text[i];
+      await sleep(speed);
+    }
+  }
+  async function runBoot() {
+    const bootText = document.getElementById('bootText');
+    const terminal = document.querySelector('.terminal');
+
+    await typeText(bootText, "ATDT 555-0123...", 30);
+    await sleep(600);
+    bootText.textContent += "\n";
+    await typeText(bootText, "CONNECT 2400", 30);
+    await sleep(500);
+    bootText.textContent += "\n";
+    await typeText(bootText, "DOUGLAS-BBS v1.04", 30);
+    await sleep(400);
+    bootText.textContent += "\n";
+    await typeText(bootText, "Name: Guest", 40);
+    await sleep(400);
+    bootText.textContent += "\n";
+    await typeText(bootText, "Password: ********", 40);
+    await sleep(600);
+
+    document.getElementById('bootOverlay').style.opacity = '0';
+    document.getElementById('bootOverlay').style.transition = 'opacity 0.5s ease';
+    setTimeout(() => {
+      document.getElementById('bootOverlay').style.display = 'none';
+      terminal.classList.add('booted');
+    }, 500);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    runBoot();
+  });
 </script>
 </body>
 </html>

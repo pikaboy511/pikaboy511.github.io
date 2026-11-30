@@ -26,22 +26,33 @@
   h1, h2, h3 { color: var(--ink); }
   h1 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
   h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin: 1rem 0 0.5rem; }
-  p { margin-bottom: 0.75rem; color: #cccccc; }
-  .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.8rem; white-space: pre; line-height: 1.2; margin-bottom: 1rem; }
-  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 900px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 900px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; opacity: 0; transition: opacity 0.5s ease; }
+  .terminal.booted { opacity: 1; }
   .term-header { background: #000; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--accent); letter-spacing: 2px; }
-  .term-body { padding: 1.5rem; }
-  .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
-  .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
-  .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
+  .term-body { padding: 1.5rem; position: relative; overflow: hidden; }
+  .boot-overlay { position: absolute; inset: 0; background: #050505; z-index: 10; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; }
+  .boot-text { color: var(--ink); font-family: var(--font-mono); white-space: pre; line-height: 1.4; font-size: 0.9rem; text-align: left; max-width: 600px; }
+  .boot-cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; margin-left: 2px; }
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-  .sysop-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 1rem 0; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes typeText {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  .sysop-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 1rem 0; opacity: 0; animation: fadeIn 0.6s ease forwards; }
+  .sysop-card:nth-child(2) { animation-delay: 0.3s; }
   .sysop-card h3 { color: var(--accent); margin-top: 0; font-size: 1rem; }
   .sysop-card p { color: #cccccc; font-size: 0.9rem; margin: 0.5rem 0; }
-  .cert-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+  .cert-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; opacity: 0; animation: fadeIn 0.6s ease forwards; animation-delay: 0.5s; }
   .cert-list li { background: #050505; border: 1px solid var(--border); color: var(--ink); padding: 0.25rem 0.6rem; border-radius: 3px; font-size: 0.85rem; }
   .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
-  .exp-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; }
+  .exp-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; opacity: 0; animation: fadeIn 0.6s ease forwards; }
+  .exp-card:nth-child(2) { animation-delay: 0.2s; }
+  .exp-card:nth-child(3) { animation-delay: 0.4s; }
+  .exp-card:nth-child(4) { animation-delay: 0.6s; }
   .exp-card h4 { color: var(--accent); margin: 0 0 0.25rem 0; font-size: 0.9rem; }
   .exp-card p { color: #cccccc; font-size: 0.85rem; margin: 0.25rem 0 0; }
   .exp-card .date { color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem; display: block; }
@@ -54,7 +65,7 @@
   .logo span { color: var(--accent); }
   nav a { color: var(--ink); margin-left: 1.25rem; font-size: 0.85rem; }
   nav a:hover { color: var(--accent); }
-  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); opacity: 0; animation: fadeIn 0.8s ease forwards; animation-delay: 0.8s; }
   footer a { color: var(--muted); }
   footer a:hover { color: var(--accent); }
   .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.4rem 1rem; font-family: var(--font-mono); cursor: pointer; text-decoration: none; font-size: 0.9rem; }
@@ -85,24 +96,18 @@
   <div class="terminal">
     <div class="term-header">SYSTEM INFORMATION — SYSOP PROFILE</div>
     <div class="term-body">
+      <div class="boot-overlay" id="bootOverlay">
+        <div class="boot-text" id="bootText"></div>
+        <div class="boot-cursor"></div>
+      </div>
+
       <div class="prompt-line">
         <span class="prompt">DOUGLAS-BBS&gt;</span> sysop info<span class="cursor"></span>
       </div>
 
-      <div class="ansi-banner">
- ___           ___           ___
- /\  \         /\  \         /\  \
- \:\  \       /::\  \       /::\  \
-  \:\  \     /:/\:\  \     /:/\:\  \
-   \:\  \   /::\~\:\  \   /::\~\:\  \
-    \:\  \ /:/\:\ \:\__\ /:/\:\ \:\__\
-     \:\__\/:/  \ \:\__\/:/  \ \:\__\
-      \/__/\/__/  \/__/\/__/  \/__/
-      </div>
-
       <div class="sysop-card">
         <h3>Douglas — Sysop</h3>
-        <p>Cybersecurity practitioner and BBS enthusiast in the Bay Area. Running DOUGLAS-BBS on a 386DX-40 with 4MB RAM and a 2400 baud modem.</p>
+        <p id="sysopBio"></p>
         <p><strong>Certifications:</strong></p>
         <ul class="cert-list">
           <li>Cisco CCST Networking</li>
@@ -150,5 +155,51 @@
     <a href="../terms.html">Terms</a>
   </div>
 </footer>
+
+<script>
+  function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+  async function typeText(element, text, speed = 30) {
+    for (let i = 0; i < text.length; i++) {
+      element.textContent += text[i];
+      await sleep(speed);
+    }
+  }
+  async function runBoot() {
+    const bootText = document.getElementById('bootText');
+    const terminal = document.querySelector('.terminal');
+
+    await typeText(bootText, "ATDT 555-0123...", 30);
+    await sleep(600);
+    bootText.textContent += "\n";
+    await typeText(bootText, "CONNECT 2400", 30);
+    await sleep(500);
+    bootText.textContent += "\n";
+    await typeText(bootText, "DOUGLAS-BBS v1.04", 30);
+    await sleep(400);
+    bootText.textContent += "\n";
+    await typeText(bootText, "Name: Guest", 40);
+    await sleep(400);
+    bootText.textContent += "\n";
+    await typeText(bootText, "Password: ********", 40);
+    await sleep(600);
+
+    document.getElementById('bootOverlay').style.opacity = '0';
+    document.getElementById('bootOverlay').style.transition = 'opacity 0.5s ease';
+    setTimeout(() => {
+      document.getElementById('bootOverlay').style.display = 'none';
+      terminal.classList.add('booted');
+      typeContent();
+    }, 500);
+  }
+
+  async function typeContent() {
+    const bio = document.getElementById('sysopBio');
+    await typeText(bio, "Cybersecurity practitioner and BBS enthusiast in the Bay Area. Running DOUGLAS-BBS on a 386DX-40 with 4MB RAM and a 2400 baud modem.", 25);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    runBoot();
+  });
+</script>
 </body>
 </html>

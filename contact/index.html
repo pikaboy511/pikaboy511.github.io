@@ -24,14 +24,19 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--action); text-decoration: underline; }
   h1 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
-  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 700px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 700px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; opacity: 0; transition: opacity 0.5s ease; }
+  .terminal.booted { opacity: 1; }
   .term-header { background: #000; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--accent); letter-spacing: 2px; }
-  .term-body { padding: 1.5rem; }
-  .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
-  .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
-  .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
+  .term-body { padding: 1.5rem; position: relative; overflow: hidden; }
+  .boot-overlay { position: absolute; inset: 0; background: #050505; z-index: 10; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; }
+  .boot-text { color: var(--ink); font-family: var(--font-mono); white-space: pre; line-height: 1.4; font-size: 0.9rem; text-align: left; max-width: 600px; }
+  .boot-cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; margin-left: 2px; }
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-  .msg-form { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1.5rem; margin: 1rem 0; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg-form { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1.5rem; margin: 1rem 0; opacity: 0; animation: fadeIn 0.6s ease forwards; }
   .msg-form h3 { color: var(--accent); margin-top: 0; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
   .field { margin-bottom: 1rem; }
   .field label { display: block; color: var(--accent); font-size: 0.85rem; margin-bottom: 0.25rem; }
@@ -42,7 +47,7 @@
   .btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
   .btn-action { border-color: var(--action); color: var(--action); }
   .btn-action:hover { background: var(--action); color: #000; box-shadow: 0 0 15px var(--action); }
-  .contact-info { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1.5rem; margin: 1rem 0; }
+  .contact-info { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1.5rem; margin: 1rem 0; opacity: 0; animation: fadeIn 0.6s ease forwards; animation-delay: 0.3s; }
   .contact-info h3 { color: var(--accent); margin-top: 0; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
   .contact-info ul { list-style: none; padding: 0; }
   .contact-info li { margin-bottom: 0.75rem; color: #cccccc; }
@@ -57,7 +62,7 @@
   .logo span { color: var(--accent); }
   nav a { color: var(--ink); margin-left: 1.25rem; font-size: 0.85rem; }
   nav a:hover { color: var(--accent); }
-  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); opacity: 0; animation: fadeIn 0.8s ease forwards; animation-delay: 0.8s; }
   footer a { color: var(--muted); }
   footer a:hover { color: var(--accent); }
   .status { margin-top: 0.5rem; color: var(--accent); font-size: 0.9rem; }
@@ -75,7 +80,7 @@
     <nav aria-label="Main">
       <a href="../index.html">Main Menu</a>
       <a href="#messages">Message Base</a>
-      <a href="#about">Sysop Info</a>
+      <a href="../about/">Sysop Info</a>
     </nav>
   </div>
 </header>
@@ -84,6 +89,11 @@
   <div class="terminal">
     <div class="term-header">ELECTRONIC MAIL — LEAVE MESSAGE FOR SYSOP</div>
     <div class="term-body">
+      <div class="boot-overlay" id="bootOverlay">
+        <div class="boot-text" id="bootText"></div>
+        <div class="boot-cursor"></div>
+      </div>
+
       <div class="prompt-line">
         <span class="prompt">DOUGLAS-BBS&gt;</span> mail<span class="cursor"></span>
       </div>
@@ -135,6 +145,44 @@
 </footer>
 
 <script>
+  function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+  async function typeText(element, text, speed = 30) {
+    for (let i = 0; i < text.length; i++) {
+      element.textContent += text[i];
+      await sleep(speed);
+    }
+  }
+  async function runBoot() {
+    const bootText = document.getElementById('bootText');
+    const terminal = document.querySelector('.terminal');
+
+    await typeText(bootText, "ATDT 555-0123...", 30);
+    await sleep(600);
+    bootText.textContent += "\n";
+    await typeText(bootText, "CONNECT 2400", 30);
+    await sleep(500);
+    bootText.textContent += "\n";
+    await typeText(bootText, "DOUGLAS-BBS v1.04", 30);
+    await sleep(400);
+    bootText.textContent += "\n";
+    await typeText(bootText, "Name: Guest", 40);
+    await sleep(400);
+    bootText.textContent += "\n";
+    await typeText(bootText, "Password: ********", 40);
+    await sleep(600);
+
+    document.getElementById('bootOverlay').style.opacity = '0';
+    document.getElementById('bootOverlay').style.transition = 'opacity 0.5s ease';
+    setTimeout(() => {
+      document.getElementById('bootOverlay').style.display = 'none';
+      terminal.classList.add('booted');
+    }, 500);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    runBoot();
+  });
+
   document.querySelectorAll('form').forEach(form => {
     form.addEventListener('submit', (e) => {
       const status = form.querySelector('#form-status');

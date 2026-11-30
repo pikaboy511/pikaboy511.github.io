@@ -29,21 +29,52 @@
   .back:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
   .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
   .prompt { color: var(--action); font-weight: bold; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes typeText {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 1.5rem; max-width: 700px; margin: 0 auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); opacity: 0; transition: opacity 0.5s ease; }
+  .terminal.booted { opacity: 1; }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="prompt-line">
-    <span class="prompt">DOUGLAS-BBS&gt;</span> privacy<span class="cursor" style="display:inline-block;width:8px;height:1rem;background:var(--ink);animation:blink 1s infinite;vertical-align:middle;"></span>
+  <div class="terminal">
+    <div class="prompt-line">
+      <span class="prompt">DOUGLAS-BBS&gt;</span> privacy<span class="cursor" style="display:inline-block;width:8px;height:1rem;background:var(--ink);animation:blink 1s infinite;vertical-align:middle;"></span>
+    </div>
+    <style>
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+    <h1>Privacy Policy</h1>
+    <p>This BBS does not use cookies, analytics, or tracking. No visitor data is collected or stored.</p>
+    <p>The contact form sends email via mailto; no data is stored on a server. LinkedIn and GitHub links open in a new tab and are governed by those services' own privacy policies.</p>
+    <p>All messages posted to the message base are public and visible to all callers. Do not post personal information you wish to keep private.</p>
+    <a class="back" href="../index.html">&lt; Back to Main Menu</a>
   </div>
-  <style>
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-  </style>
-  <h1>Privacy Policy</h1>
-  <p>This BBS does not use cookies, analytics, or tracking. No visitor data is collected or stored.</p>
-  <p>The contact form sends email via mailto; no data is stored on a server. LinkedIn and GitHub links open in a new tab and are governed by those services' own privacy policies.</p>
-  <p>All messages posted to the message base are public and visible to all callers. Do not post personal information you wish to keep private.</p>
-  <a class="back" href="../index.html">&lt; Back to Main Menu</a>
 </div>
+
+<script>
+  function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+  async function typeText(element, text, speed = 30) {
+    for (let i = 0; i < text.length; i++) {
+      element.textContent += text[i];
+      await sleep(speed);
+    }
+  }
+  async function runBoot() {
+    const terminal = document.querySelector('.terminal');
+    await sleep(400);
+    terminal.classList.add('booted');
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    runBoot();
+  });
+</script>
 </body>
 </html>
