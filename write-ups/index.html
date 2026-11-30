@@ -42,6 +42,14 @@
   .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
   .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
   .coming-soon { border: 1px solid var(--muted); color: var(--muted); padding: 0.4rem 1rem; font-family: var(--font-mono); font-size: 0.9rem; margin-top: 0.5rem; display: inline-block; cursor: not-allowed; }
+  .writeup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .writeup-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 0; opacity: 0; animation: fadeIn 0.6s ease forwards; }
+  .writeup-card:nth-child(2) { animation-delay: 0.2s; }
+  .writeup-card h3 { color: var(--accent); margin: 0 0 0.5rem 0; font-size: 1rem; }
+  .writeup-card .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .writeup-card .meta span { margin-right: 1rem; }
+  .writeup-card p { color: #cccccc; font-size: 0.85rem; margin: 0.5rem 0; }
+  .writeup-card .btn { display: inline-block; margin-top: 0.75rem; }
   .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; font-family: var(--font-mono); }
   .photo-placeholder.tall { height: 260px; display: flex; align-items: center; justify-content: center; }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 1rem; }
@@ -59,6 +67,14 @@
   .btn-action { border-color: var(--action); color: var(--action); }
   .btn-action:hover { background: var(--action); color: #000; box-shadow: 0 0 15px var(--action); }
   .coming-soon { border: 1px solid var(--muted); color: var(--muted); padding: 0.4rem 1rem; font-family: var(--font-mono); font-size: 0.9rem; margin-top: 0.5rem; display: inline-block; cursor: not-allowed; }
+  .writeup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .writeup-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 0; opacity: 0; animation: fadeIn 0.6s ease forwards; }
+  .writeup-card:nth-child(2) { animation-delay: 0.2s; }
+  .writeup-card h3 { color: var(--accent); margin: 0 0 0.5rem 0; font-size: 1rem; }
+  .writeup-card .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .writeup-card .meta span { margin-right: 1rem; }
+  .writeup-card p { color: #cccccc; font-size: 0.85rem; margin: 0.5rem 0; }
+  .writeup-card .btn { display: inline-block; margin-top: 0.75rem; }
   @media (max-width: 640px) {
     .term-body { padding: 1rem; }
     .nav-wrap { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
@@ -97,6 +113,15 @@
       </div>
 
       <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1rem;" id="writeup-count">Write-up reports will appear here.</p>
+
+      <div class="writeup-grid" id="writeupGrid">
+        <div class="writeup-card">
+          <h3>Sample Report — Lorem Ipsum Lab</h3>
+          <div class="meta"><span>Web</span> <span>04/10/94</span></div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <a class="btn btn-action" href="sample-report.html"><kbd>R</kbd>ead Report</a>
+        </div>
+      </div>
 
       <div style="margin-top:1.5rem; text-align:center;">
         <a class="btn" href="../index.html">&lt; Return to Main Menu</a>
