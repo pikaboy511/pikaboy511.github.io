@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>[ root@Douglas ] ~/bbs</title>
+  <meta name="description" content="Bulletin Board System homage — retro terminal style BBS with message boards, file library, and sysop info.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
+  <style>
+  :root {
+    --bg: #0a0a0a;
+    --panel: #111111;
+    --ink: #00ff00;
+    --muted: #008800;
+    --accent: #00ffff;
+    --action: #ff00ff;
+    --border: #00ff00;
+    --font-mono: "Courier New", Courier, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; overflow-x: hidden; }
+  body { padding: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--action); text-decoration: underline; }
+  h1, h2, h3 { color: var(--ink); }
+  h1 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
+  h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin: 1rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.75rem; white-space: pre; line-height: 1.1; }
+  .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 1.5rem; max-width: 800px; margin: 1rem auto; box-shadow: 0 0 25px rgba(0,255,0,0.2); }
+  .screen-header { border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+  .screen-title { color: var(--accent); font-size: 1rem; }
+  .screen-time { color: var(--muted); font-size: 0.8rem; }
+  .prompt-line { margin: 0.75rem 0; color: var(--ink); }
+  .prompt { color: var(--action); font-weight: bold; }
+  .menu-box { border: 1px solid var(--border); background: var(--panel); padding: 1rem; margin: 1rem 0; border-radius: 4px; }
+  .menu-box h3 { margin-top: 0; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  .menu-item { display: block; margin: 0.3rem 0; padding: 0.2rem 0; }
+  .menu-item b { color: var(--ink); }
+  .menu-item kbd { background: #050505; border: 1px solid var(--border); color: var(--accent); padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.5rem; }
+  .message-board { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; margin: 1rem 0; }
+  .message-header { background: var(--border); color: #000; padding: 0.3rem 0.5rem; font-size: 0.85rem; display: flex; justify-content: space-between; }
+  .message-body { padding: 0.5rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: #cccccc; }
+  .message-body pre { font-family: var(--font-mono); font-size: 0.9rem; white-space: pre-wrap; }
+  .userlist { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  .user { background: var(--panel); border: 1px solid var(--border); color: var(--ink); padding: 0.25rem 0.75rem; border-radius: 3px; font-size: 0.85rem; }
+  .user.sysop { color: var(--accent); border-color: var(--accent); }
+  .file-list { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; margin: 1rem 0; padding: 0.5rem; }
+  .file-item { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid var(--muted); font-size: 0.85rem; }
+  .file-item:last-child { border-bottom: none; }
+  .file-size { color: var(--muted); font-size: 0.75rem; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 1rem; }
+  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 1rem 0; }
+  .nav-wrap { max-width: 900px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .logo { font-size: 1.5rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
+  .logo span { color: var(--accent); }
+  nav a { color: var(--ink); margin-left: 1.5rem; font-size: 0.9rem; }
+  nav a:hover { color: var(--accent); }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 3rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+  .ansi-block { font-family: var(--font-mono); font-size: 0.65rem; line-height: 1; color: var(--accent); white-space: pre; margin: 1rem 0; }
+  .blink-text { animation: blink 1s infinite; }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="../index.html"><span>></span> Douglas</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../about/">About</a>
+      <a href="../contact/index.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="terminal">
+    <div class="screen-header">
+      <div class="screen-title">DOUGLAS-BBS v1.04 — Bay Area Node</div>
+      <div class="screen-time"><span id="clock">00:00:00</span></div>
+    </div>
+
+    <div class="ansi-block">
+     ___           ___           ___           ___           ___           ___
+    /\  \         /\  \         /\  \         /\  \         /\  \         /\  \
+    \:\  \       /::\  \       /::\  \       /::\  \       /::\  \       /::\  \
+     \:\  \     /:/\:\  \     /:/\:\  \     /:/\:\  \     /:/\:\  \     /:/\:\  \
+      \:\  \   /::\~\:\  \   /::\~\:\  \   /::\~\:\  \   /::\~\:\  \   /::\~\:\  \
+       \:\  \ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\
+        \:\__\/:/  \ \:\__\/:/  \ \:\__\/:/  \ \:\__\/:/  \ \:\__\/:/  \ \:\__\ \:\__\
+         \/__/\/__/  \/__/\/__/  \/__/  \/__/  \/__/  \/__/  \/__/  \/__/  \/__/\/__/
+    </div>
+
+    <div class="prompt-line">
+      <span class="prompt">DOUGLAS-BBS&gt;</span> Welcome to DOUGLAS-BBS, Bay Area node.<br>
+      System time: <span id="clock2">00:00:00</span> &bull; Caller #<span id="caller">4082</span> &bull; Line: 1 of 4
+    </div>
+
+    <div class="menu-box">
+      <h3>Main Menu</h3>
+      <div class="menu-item"><kbd>R</b>ead Messages &nbsp;<kbd>P</b>ost Message &nbsp;<kbd>E</b>mail</div>
+      <div class="menu-item"><kbd>F</b>ile Library &nbsp;<kbd>U</b>pload File &nbsp;<kbd>D</b>ownload File</div>
+      <div class="menu-item"><kbd>C</b>hat (Sysop) &nbsp;<kbd>G</b>oodbye (Logoff)</div>
+      <div class="menu-item"><kbd>S</b>ysop Info &nbsp;<kbd>L</b>ist Users &nbsp;<kbd>N</b>ews</div>
+      <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted);">Select an option or type a command:</p>
+      <input type="text" placeholder="Command: _ " style="background:#050505; border:1px solid var(--border); color:var(--ink); font-family:var(--font-mono); width:200px; padding:0.25rem;">
+    </div>
+
+    <div class="message-board">
+      <div class="message-header">
+        <span>Message Base — General (12 messages)</span>
+        <span>Msgs 1-12 of 12</span>
+      </div>
+      <div class="message-body">
+        <pre>
+From: SYSOP   Date: 04/12/94  22:14   Subject: Welcome to DOUGLAS-BBS
+
+Welcome to my BBS! This is a small bulletin board system running on a
+386DX-40 with 4MB of RAM and a 2400 baud modem. Feel free to leave
+messages, upload files, or just hang out in the chat.
+
+- Sysop (Douglas)
+
+---
+
+From: NEOPHYTE   Date: 04/13/94  08:32   Subject: Re: Welcome
+
+Cool BBS! How did you get it running? I'm trying to set up one on my
+Tandy 1000 but having trouble with the FOSSIL driver.
+
+---
+
+From: H4X0R   Date: 04/13/94  14:05   Subject: Phreaking tips
+
+Anyone know good red box tones? I'm trying to make free calls from
+payphones in the Bay Area.
+
+---
+
+From: SYSOP   Date: 04/14/94  01:22   Subject: Re: Phreaking tips
+
+That's illegal, knock it off. This board doesn't support illegal
+activity. Next post like that and your account will be deleted.
+        </pre>
+      </div>
+    </div>
+
+    <div class="file-list">
+      <div style="font-weight:bold; color:var(--accent); margin-bottom:0.5rem;">File Library</div>
+      <div class="file-item"><span>ANSIART.ZIP</span><span class="file-size">45 KB</span></div>
+      <div class="file-item"><span>DOOM_SHARE.EXE</span><span class="file-size">2.3 MB</span></div>
+      <div class="file-item"><span>TELIX_11B.ARC</span><span class="file-size">187 KB</span></div>
+      <div class="file-item"><span>WAVEPAL.VOC</span><span class="file-size">12 KB</span></div>
+      <div class="file-item"><span>BBSLIST.TXT</span><span class="file-size">8 KB</span></div>
+    </div>
+
+    <div class="userlist">
+      <span class="user sysop">SYSOP (online)</span>
+      <span class="user">NEOPHYTE</span>
+      <span class="user">H4X0R</span>
+      <span class="user">CYBERPUNK</span>
+      <span class="user">MODEMQUEEN</span>
+    </div>
+
+    <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted);">
+      DOUGLAS-BBS &bull; Bay Area, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
+      &copy; 1989-1994 Douglas McCluer &bull; All rights reversed
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div style="max-width:900px; margin:0 auto; padding:0 1rem;">
+    <a href="../index.html">&lt; Back to home</a> &bull; <a href="../privacy.html">Privacy</a> &bull; <a href="../terms.html">Terms</a>
+  </div>
+</footer>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+    document.getElementById('clock').textContent = timeStr;
+    document.getElementById('clock2').textContent = timeStr;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+</body>
+</html>
