@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>[ root@Douglas ] ~/about</title>
-  <meta name="description" content="Douglas McCluer — Network Engineering Technology student, IT help desk assistant and cybersecurity practitioner in Bay Area, CA.">
+  <title>[ DOUGLAS-BBS ] Sysop Info</title>
+  <meta name="description" content="Sysop information for DOUGLAS-BBS — Douglas, cybersecurity practitioner in the Bay Area.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <meta name="theme-color" content="#0a0a0a">
   <style>
@@ -19,204 +19,136 @@
     --font-mono: "Courier New", Courier, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; }
-  body { overflow-x: hidden; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; overflow-x: hidden; }
+  body { padding: 0; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--action); text-decoration: underline; }
-  h1 { font-size: 2rem; margin-bottom: 1rem; letter-spacing: 2px; }
-  h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin: 2rem 0 1rem; }
-  h3 { font-size: 1.25rem; color: var(--accent); margin: 1.5rem 0 0.75rem; }
-  .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.85rem; white-space: pre; line-height: 1.2; margin-bottom: 1rem; }
-  .card { border: 1px solid var(--border); background: var(--panel); border-radius: 6px; padding: 1rem; margin: 1rem 0; }
-  .card:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,255,255,0.1); }
-  .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; }
-  .photo-placeholder.tall { height: 300px; display: flex; align-items: center; justify-content: center; }
-  .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.5rem 1rem; cursor: pointer; text-decoration: none; }
+  h1, h2, h3 { color: var(--ink); }
+  h1 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
+  h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin: 1rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; color: #cccccc; }
+  .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.8rem; white-space: pre; line-height: 1.2; margin-bottom: 1rem; }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 900px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; }
+  .term-header { background: #000; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--accent); letter-spacing: 2px; }
+  .term-body { padding: 1.5rem; }
+  .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
+  .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
+  .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  .sysop-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 1rem 0; }
+  .sysop-card h3 { color: var(--accent); margin-top: 0; font-size: 1rem; }
+  .sysop-card p { color: #cccccc; font-size: 0.9rem; margin: 0.5rem 0; }
+  .cert-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+  .cert-list li { background: #050505; border: 1px solid var(--border); color: var(--ink); padding: 0.25rem 0.6rem; border-radius: 3px; font-size: 0.85rem; }
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .exp-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; }
+  .exp-card h4 { color: var(--accent); margin: 0 0 0.25rem 0; font-size: 0.9rem; }
+  .exp-card p { color: #cccccc; font-size: 0.85rem; margin: 0.25rem 0 0; }
+  .exp-card .date { color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem; display: block; }
+  .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; font-family: var(--font-mono); }
+  .photo-placeholder.tall { height: 260px; display: flex; align-items: center; justify-content: center; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 1rem; }
+  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 0.5rem 0; }
+  .nav-wrap { max-width: 900px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+  .logo { font-size: 1.25rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
+  .logo span { color: var(--accent); }
+  nav a { color: var(--ink); margin-left: 1.25rem; font-size: 0.85rem; }
+  nav a:hover { color: var(--accent); }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+  .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.4rem 1rem; font-family: var(--font-mono); cursor: pointer; text-decoration: none; font-size: 0.9rem; }
   .btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
   .btn-action { border-color: var(--action); color: var(--action); }
   .btn-action:hover { background: var(--action); color: #000; box-shadow: 0 0 15px var(--action); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
-  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 1rem 0; }
-  .nav-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-  .logo { font-size: 1.5rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
-  .logo span { color: var(--accent); }
-  nav a { color: var(--ink); margin-left: 1.5rem; font-size: 0.9rem; }
-  nav a:hover { color: var(--accent); }
-  .hero { text-align: center; padding: 3rem 1rem; border-bottom: 1px solid var(--border); }
-  .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
-  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto 2rem; }
-  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .about-grid { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; margin: 2rem 0; align-items: start; }
-  .pill-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-  .pill-list li { background: #050505; border: 1px solid var(--border); color: var(--ink); padding: 0.25rem 0.6rem; border-radius: 3px; font-size: 0.85rem; }
-  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
-  .footer-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
-  footer h4 { color: var(--ink); margin-bottom: 0.75rem; }
-  footer a { color: var(--muted); }
-  footer a:hover { color: var(--accent); }
-  footer ul { list-style: none; padding: 0; }
-  footer li { margin-bottom: 0.4rem; }
-  .socials { display: flex; gap: 1rem; margin-top: 1rem; }
-  .socials a { color: var(--ink); font-size: 1.5rem; }
-  .socials a:hover { color: var(--accent); }
-  .credits { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; font-size: 0.75rem; color: #555; text-align: center; }
   @media (max-width: 640px) {
-    .hero h1 { font-size: 2rem; }
-    .about-grid { grid-template-columns: 1fr; }
-    .nav-wrap { flex-direction: column; align-items: flex-start; }
-    nav a { margin-left: 0; margin-top: 0.5rem; }
+    .term-body { padding: 1rem; }
+    .nav-wrap { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    nav a { margin-left: 0; margin-top: 0.4rem; }
   }
   </style>
 </head>
 <body>
 <header>
   <div class="nav-wrap">
-    <a class="logo" href="../index.html"><span>></span> Douglas</a>
+    <a class="logo" href="../index.html"><span>></span> DOUGLAS-BBS</a>
     <nav aria-label="Main">
-      <a href="../index.html#work">Write-ups</a>
-      <a href="index.html" style="color:var(--accent)">About</a>
-      <a href="../index.html#contact">Contact</a>
+      <a href="../index.html">Main Menu</a>
+      <a href="#messages">Message Base</a>
+      <a href="#files">File Library</a>
+      <a href="#contact">Leave Message</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="ascii">
-   ____        _     _           _   _       _ _
-  |  _ \  ___ | |__ (_) ___  ___| |_(_) ___ | (_)_ __   __ _
-  | | | |/ _ \| '_ \| |/ _ \/ __| __| |/ __\| | | '_ \ / _` |
-  | |_| | (_) | |_) | |  __/ (__| |_| | (__ | | | | | | (_| |
-  |____/ \___/|_.__//_|\___|\___|\__|_|\___|_|_|_|_| |_|\__,_|
+<main class="wrap">
+  <div class="terminal">
+    <div class="term-header">SYSTEM INFORMATION — SYSOP PROFILE</div>
+    <div class="term-body">
+      <div class="prompt-line">
+        <span class="prompt">DOUGLAS-BBS&gt;</span> sysop info<span class="cursor"></span>
       </div>
-      <h1>Behind the write-ups<span class="cursor"></span></h1>
-      <p>Douglas McCluer — Network Engineering Technology student at Bay Area State University, IT help desk assistant and cybersecurity practitioner.</p>
-      <div class="hero-actions">
-        <a class="btn btn-action" href="../index.html#contact">Get in touch</a>
-      </div>
-    </div>
-  </section>
 
-  <section id="background">
-    <div class="wrap">
-      <h2>Background.</h2>
-      <div class="about-grid">
-        <div>
-          <h3>Douglas McCluer, security practitioner</h3>
-          <p>Network Engineering Technology student at Bay Area State University (expected May 2026). Minor in Business Management.</p>
-          <p>Certifications:</p>
-          <ul class="pill-list">
-            <li>Cisco CCST Networking</li>
-            <li>Cisco CCST Cybersecurity</li>
-            <li>CompTIA A+</li>
-            <li>CompTIA Security+</li>
-          </ul>
-          <p style="margin-top:1rem;">Current: IT Help Desk at SJSU supporting 50+ lab machines. FIRST Robotics mentor. NETS officer and ISSA Student Chapter event director.</p>
-        </div>
-        <div class="photo-placeholder tall">Add your photo here: portrait / headshot</div>
+      <div class="ansi-banner">
+ ___           ___           ___
+ /\  \         /\  \         /\  \
+ \:\  \       /::\  \       /::\  \
+  \:\  \     /:/\:\  \     /:/\:\  \
+   \:\  \   /::\~\:\  \   /::\~\:\  \
+    \:\  \ /:/\:\ \:\__\ /:/\:\ \:\__\
+     \:\__\/:/  \ \:\__\/:/  \ \:\__\
+      \/__/\/__/  \/__/\/__/  \/__/
       </div>
-    </div>
-  </section>
 
-  <section id="experience">
-    <div class="wrap">
-      <h2>Experience.</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Student Assistant — IT Help Desk, SJSU.</h3>
-          <p style="color:var(--muted); font-size:0.85rem;">Bay Area, CA &bull; Sept 2021 – Present</p>
-          <p>Tier 1 desk-side support for non-technical users. Endpoint security: malware and ransomware remediation. Maintain computer labs with 50+ machines — troubleshooting, debugging and patching.</p>
+      <div class="sysop-card">
+        <h3>Douglas — Sysop</h3>
+        <p>Cybersecurity practitioner and BBS enthusiast in the Bay Area. Running DOUGLAS-BBS on a 386DX-40 with 4MB RAM and a 2400 baud modem.</p>
+        <p><strong>Certifications:</strong></p>
+        <ul class="cert-list">
+          <li>Cisco CCST Networking</li>
+          <li>Cisco CCST Cybersecurity</li>
+          <li>CompTIA A+</li>
+          <li>CompTIA Security+</li>
+        </ul>
+        <p style="margin-top:1rem;">Current: IT Help Desk supporting 50+ lab machines. FIRST Robotics mentor. NETS officer and ISSA Student Chapter event director.</p>
+      </div>
+
+      <div class="exp-grid">
+        <div class="exp-card">
+          <h4>Student Assistant — IT Help Desk</h4>
+          <p>Tier 1 desk-side support for non-technical users. Endpoint security: malware and ransomware remediation. Maintain computer labs with 50+ machines.</p>
+          <span class="date">Bay Area, CA &bull; Sept 2021 – Present</span>
         </div>
-        <div class="card">
-          <h3>FIRST Robotics Mentor, Los Altos High School.</h3>
-          <p style="color:var(--muted); font-size:0.85rem;">Los Altos, CA &bull; Aug 2021 – Present</p>
+        <div class="exp-card">
+          <h4>FIRST Robotics Mentor</h4>
           <p>Mentor a student team that qualified twice for the FRC World Championship. Coach debugging of object-oriented code, device communications and logic issues.</p>
+          <span class="date">Los Altos, CA &bull; Aug 2021 – Present</span>
         </div>
-        <div class="card">
-          <h3>NETS Officer, SJSU.</h3>
-          <p style="color:var(--muted); font-size:0.85rem;">Bay Area, CA &bull; Mar 2023 – Present</p>
+        <div class="exp-card">
+          <h4>NETS Officer</h4>
           <p>Assess end-device needs for new facilities and workshops. Coordinate donation intakes and catalog equipment inventory.</p>
+          <span class="date">Bay Area, CA &bull; Mar 2023 – Present</span>
         </div>
-        <div class="card">
-          <h3>Event Director, ISSA Student Chapter, SJSU.</h3>
-          <p style="color:var(--muted); font-size:0.85rem;">Bay Area, CA &bull; Jan 2025 – Present</p>
-          <p>Build relationships with Silicon Valley ISSA and local cybersecurity organizations. Prepare hands-on SOC analyst training labs for student workshops.</p>
+        <div class="exp-card">
+          <h4>Event Director — ISSA</h4>
+          <p>Build relationships with Silicon Valley ISSA and local cybersecurity organizations. Prepare hands-on SOC analyst training labs.</p>
+          <span class="date">Bay Area, CA &bull; Jan 2025 – Present</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="skills">
-    <div class="wrap">
-      <h2>Tools and skills.</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Security tools.</h3>
-          <ul class="pill-list">
-            <li>Wireshark</li>
-            <li>Burp Suite</li>
-            <li>Packet Tracer</li>
-            <li>Flipper</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Languages.</h3>
-          <ul class="pill-list">
-            <li>HTML/CSS</li>
-            <li>Python</li>
-            <li>C++</li>
-            <li>Java</li>
-            <li>JavaScript</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Platforms.</h3>
-          <ul class="pill-list">
-            <li>Linux</li>
-            <li>WPILib</li>
-            <li>LAMP</li>
-            <li>Google Workspace</li>
-          </ul>
-        </div>
-      </div>
+      <div class="photo-placeholder tall">[ Add your photo here: sysop portrait ]</div>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer>
-  <div class="footer-wrap">
-    <div>
-      <div class="logo" style="font-size:1.25rem;"><span>></span> Douglas</div>
-      <p style="color:var(--muted); margin-top:0.5rem;">Cybersecurity write-ups and reports from Bay Area, CA.</p>
-    </div>
-    <div>
-      <h4>BBS</h4>
-      <ul>
-        <li><a href="../bbs/index.html">The Board</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>About</h4>
-      <ul>
-        <li><a href="index.html">Background</a></li>
-        <li><a href="../index.html#people">Certifications</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <ul>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-        <li><a href="../contact/index.html">Contact page</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="credits">
-    No stock photos used — add your own images at the <em>Add your photo here</em> placeholders &bull; <a href="../privacy.html">Privacy</a> &bull; <a href="../terms.html">Terms</a>
+  <div style="max-width:900px; margin:0 auto; padding:0 1rem;">
+    DOUGLAS-BBS &bull; Bay Area, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
+    &copy; 1989-1994 Douglas &bull; All rights reversed &bull;
+    <a href="../index.html">&lt; Back to Main Menu</a> &bull;
+    <a href="../privacy.html">Privacy</a> &bull;
+    <a href="../terms.html">Terms</a>
   </div>
 </footer>
 </body>
 </html>
-
-

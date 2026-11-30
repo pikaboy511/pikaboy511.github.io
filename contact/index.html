@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>[ root@Douglas ] ~/contact</title>
-  <meta name="description" content="Get in touch with Douglas for cybersecurity assessments, write-ups and consulting.">
+  <title>[ DOUGLAS-BBS ] Leave Message</title>
+  <meta name="description" content="Leave a message for the sysop of DOUGLAS-BBS — Douglas, cybersecurity practitioner in the Bay Area.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <meta name="theme-color" content="#0a0a0a">
   <style>
@@ -19,162 +19,118 @@
     --font-mono: "Courier New", Courier, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; }
-  body { overflow-x: hidden; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; overflow-x: hidden; }
+  body { padding: 0; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--action); text-decoration: underline; }
-  h1 { font-size: 2rem; margin-bottom: 1rem; letter-spacing: 2px; }
-  h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin: 2rem 0 1rem; }
-  .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.85rem; white-space: pre; line-height: 1.2; margin-bottom: 1rem; }
-  .card { border: 1px solid var(--border); background: var(--panel); border-radius: 6px; padding: 1rem; margin: 1rem 0; }
-  .card:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,255,255,0.1); }
-  .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; }
-  .photo-placeholder.tall { height: 300px; display: flex; align-items: center; justify-content: center; }
-  .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.5rem 1rem; cursor: pointer; text-decoration: none; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 700px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; }
+  .term-header { background: #000; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--accent); letter-spacing: 2px; }
+  .term-body { padding: 1.5rem; }
+  .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
+  .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
+  .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  .msg-form { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1.5rem; margin: 1rem 0; }
+  .msg-form h3 { color: var(--accent); margin-top: 0; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  .field { margin-bottom: 1rem; }
+  .field label { display: block; color: var(--accent); font-size: 0.85rem; margin-bottom: 0.25rem; }
+  .field input, .field textarea { width: 100%; background: #050505; border: 1px solid var(--border); color: var(--ink); padding: 0.5rem; font-family: var(--font-mono); border-radius: 3px; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px rgba(0,255,255,0.2); }
+  .field-error { color: #ff4444; font-size: 0.8rem; margin-top: 0.25rem; }
+  .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.4rem 1rem; font-family: var(--font-mono); cursor: pointer; text-decoration: none; font-size: 0.9rem; margin-top: 0.5rem; }
   .btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
   .btn-action { border-color: var(--action); color: var(--action); }
   .btn-action:hover { background: var(--action); color: #000; box-shadow: 0 0 15px var(--action); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
-  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 1rem 0; }
-  .nav-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-  .logo { font-size: 1.5rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
-  .logo span { color: var(--accent); }
-  nav a { color: var(--ink); margin-left: 1.5rem; font-size: 0.9rem; }
-  nav a:hover { color: var(--accent); }
-  .hero { text-align: center; padding: 3rem 1rem; border-bottom: 1px solid var(--border); }
-  .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
-  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto 2rem; }
-  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .contact-grid { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; margin: 2rem 0; align-items: start; }
-  form { background: var(--panel); border: 1px solid var(--border); padding: 1.5rem; border-radius: 6px; max-width: 500px; }
-  .field { margin-bottom: 1rem; }
-  .field label { display: block; color: var(--accent); font-size: 0.9rem; margin-bottom: 0.25rem; }
-  .field input, .field textarea { width: 100%; background: #050505; border: 1px solid var(--border); color: var(--ink); padding: 0.5rem; border-radius: 3px; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px rgba(0,255,255,0.2); }
-  .field-error { color: #ff4444; font-size: 0.8rem; margin-top: 0.25rem; }
-  .contact-info { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; }
-  .contact-info h3 { color: var(--accent); margin-bottom: 1rem; }
+  .contact-info { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1.5rem; margin: 1rem 0; }
+  .contact-info h3 { color: var(--accent); margin-top: 0; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
   .contact-info ul { list-style: none; padding: 0; }
   .contact-info li { margin-bottom: 0.75rem; color: #cccccc; }
   .contact-info li strong { color: var(--ink); }
   .contact-info a { color: var(--accent); }
-  .status { margin-top: 0.5rem; color: var(--accent); font-size: 0.9rem; }
-  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
-  .footer-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
-  footer h4 { color: var(--ink); margin-bottom: 0.75rem; }
+  .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; font-family: var(--font-mono); }
+  .photo-placeholder.tall { height: 260px; display: flex; align-items: center; justify-content: center; }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 1rem; }
+  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 0.5rem 0; }
+  .nav-wrap { max-width: 700px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+  .logo { font-size: 1.25rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
+  .logo span { color: var(--accent); }
+  nav a { color: var(--ink); margin-left: 1.25rem; font-size: 0.85rem; }
+  nav a:hover { color: var(--accent); }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); }
   footer a { color: var(--muted); }
   footer a:hover { color: var(--accent); }
-  footer ul { list-style: none; padding: 0; }
-  footer li { margin-bottom: 0.4rem; }
-  .socials { display: flex; gap: 1rem; margin-top: 1rem; }
-  .socials a { color: var(--ink); font-size: 1.5rem; }
-  .socials a:hover { color: var(--accent); }
-  .credits { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; font-size: 0.75rem; color: #555; text-align: center; }
+  .status { margin-top: 0.5rem; color: var(--accent); font-size: 0.9rem; }
   @media (max-width: 640px) {
-    .hero h1 { font-size: 2rem; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .nav-wrap { flex-direction: column; align-items: flex-start; }
-    nav a { margin-left: 0; margin-top: 0.5rem; }
+    .term-body { padding: 1rem; }
+    .nav-wrap { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    nav a { margin-left: 0; margin-top: 0.4rem; }
   }
   </style>
 </head>
 <body>
 <header>
   <div class="nav-wrap">
-    <a class="logo" href="../index.html"><span>></span> Douglas</a>
+    <a class="logo" href="../index.html"><span>></span> DOUGLAS-BBS</a>
     <nav aria-label="Main">
-      <a href="../index.html#work">Write-ups</a>
-      <a href="../about/">About</a>
-      <a href="index.html" style="color:var(--accent)">Contact</a>
+      <a href="../index.html">Main Menu</a>
+      <a href="#messages">Message Base</a>
+      <a href="#about">Sysop Info</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="ascii">
-   ____        _     _           _   _       _ _
-  |  _ \  ___ | |__ (_) ___  ___| |_(_) ___ | (_)_ __   __ _
-  | | | |/ _ \| '_ \| |/ _ \/ __| __| |/ __\| | | '_ \ / _` |
-  | |_| | (_) | |_) | |  __/ (__| |_| | (__ | | | | | | (_| |
-  |____/ \___/|_.__//_|\___|\___|\__|_|\___|_|_|_|_| |_|\__,_|
+<main class="wrap">
+  <div class="terminal">
+    <div class="term-header">ELECTRONIC MAIL — LEAVE MESSAGE FOR SYSOP</div>
+    <div class="term-body">
+      <div class="prompt-line">
+        <span class="prompt">DOUGLAS-BBS&gt;</span> mail<span class="cursor"></span>
       </div>
-      <h1>Get in touch<span class="cursor"></span></h1>
-      <p>Email is best for assessment inquiries, write-up questions, or speaking opportunities. I reply within a day.</p>
-      <div class="hero-actions">
-        <a class="btn btn-action" href="#contact-form">Transmit</a>
-      </div>
-    </div>
-  </section>
 
-  <section id="contact-form">
-    <div class="wrap">
-      <h2>Send a message.</h2>
-      <div class="contact-grid">
-        <div>
-          <form action="mailto:drmccluer@gmail.com" method="post" enctype="text/plain" novalidate>
-            <div class="field"><label for="f-name">Handle</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field-error" id="f-name-err" hidden>Write your handle.</p></div>
-            <div class="field"><label for="f-email">Transmission address</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-              <p class="field-error" id="f-email-err" hidden>Write an email address.</p></div>
-            <div class="field"><label for="f-subject">Subject</label>
-              <input id="f-subject" name="subject" type="text" autocomplete="off" required aria-describedby="f-subject-err">
-              <p class="field-error" id="f-subject-err" hidden>Write the subject.</p></div>
-            <div class="field"><label for="f-message">Payload</label>
-              <textarea id="f-message" name="message" autocomplete="off" rows="5" required aria-describedby="f-message-err"></textarea>
-              <p class="field-error" id="f-message-err" hidden>Write your message.</p></div>
-            <div class="btn-row" style="margin-top:1rem;"><button class="btn btn-action" type="submit">Transmit</button></div>
-            <p class="status" id="form-status" role="status"></p>
-            <p style="color:#666; font-size:0.8rem; margin-top:0.5rem;">I reply within a day.</p>
-          </form>
-        </div>
-        <div class="contact-info">
-          <h3>Other ways to reach me.</h3>
-          <ul>
-            <li><strong>Email:</strong> <a href="mailto:drmccluer@gmail.com">drmccluer@gmail.com</a></li>
-            <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/douglas-r-mccluer" target="_blank" rel="noreferrer">linkedin.com/in/douglas-r-mccluer</a></li>
-            <li><strong>GitHub:</strong> <a href="https://github.com/pikaboy511" target="_blank" rel="noreferrer">github.com/Douglas</a></li>
-          </ul>
-        </div>
-        <div class="photo-placeholder tall">Add your photo here: workspace / terminal</div>
+      <div class="msg-form">
+        <h3>Compose Message</h3>
+        <form action="mailto:drmccluer@gmail.com" method="post" enctype="text/plain" novalidate>
+          <div class="field"><label for="f-name">Your Handle</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field-error" id="f-name-err" hidden>Write your handle.</p></div>
+          <div class="field"><label for="f-email">Return Address</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field-error" id="f-email-err" hidden>Write an email address.</p></div>
+          <div class="field"><label for="f-subject">Subject</label>
+            <input id="f-subject" name="subject" type="text" autocomplete="off" required aria-describedby="f-subject-err">
+            <p class="field-error" id="f-subject-err" hidden>Write the subject.</p></div>
+          <div class="field"><label for="f-message">Message Body</label>
+            <textarea id="f-message" name="message" autocomplete="off" rows="6" required aria-describedby="f-message-err"></textarea>
+            <p class="field-error" id="f-message-err" hidden>Write your message.</p></div>
+          <div style="margin-top:1rem;"><button class="btn btn-action" type="submit">Transmit Message</button></div>
+          <p class="status" id="form-status" role="status"></p>
+          <p style="color:#666; font-size:0.8rem; margin-top:0.5rem;">Sysop replies within 24 hours.</p>
+        </form>
       </div>
+
+      <div class="contact-info">
+        <h3>Alternate Contact Methods</h3>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:drmccluer@gmail.com">drmccluer@gmail.com</a></li>
+          <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/douglas-r-mccluer" target="_blank" rel="noreferrer">linkedin.com/in/douglas-r-mccluer</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/pikaboy511" target="_blank" rel="noreferrer">github.com/pikaboy511</a></li>
+        </ul>
+        <p style="color:var(--muted); font-size:0.8rem; margin-top:0.5rem;">Email is best — sysop replies within a day.</p>
+      </div>
+
+      <div class="photo-placeholder tall">[ Add your photo here: sysop at terminal ]</div>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer>
-  <div class="footer-wrap">
-    <div>
-      <div class="logo" style="font-size:1.25rem;"><span>></span> Douglas</div>
-      <p style="color:var(--muted); margin-top:0.5rem;">Cybersecurity write-ups and reports from Bay Area, CA.</p>
-    </div>
-    <div>
-      <h4>BBS</h4>
-      <ul>
-        <li><a href="../bbs/index.html">The Board</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>About</h4>
-      <ul>
-        <li><a href="../about/index.html">Background</a></li>
-        <li><a href="../index.html#people">Certifications</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <ul>
-        <li><a href="index.html">Contact page</a></li>
-        <li><a href="../index.html#contact">Get in touch</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="credits">
-    No stock photos used — add your own images at the <em>Add your photo here</em> placeholders &bull; <a href="../privacy.html">Privacy</a> &bull; <a href="../terms.html">Terms</a>
+  <div style="max-width:700px; margin:0 auto; padding:0 1rem;">
+    DOUGLAS-BBS &bull; Bay Area, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
+    &copy; 1989-1994 Douglas &bull; All rights reversed &bull;
+    <a href="../index.html">&lt; Back to Main Menu</a> &bull;
+    <a href="../privacy.html">Privacy</a> &bull;
+    <a href="../terms.html">Terms</a>
   </div>
 </footer>
 
@@ -191,5 +147,3 @@
 </script>
 </body>
 </html>
-
-

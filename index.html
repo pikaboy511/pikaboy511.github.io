@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>[ root@Douglas ] ~/cybersecurity-write-ups</title>
-  <meta name="description" content="Network security write-ups, vulnerability reports, and terminal notes from a security practitioner in Bay Area, CA.">
+  <title>[ DOUGLAS-BBS ] Bay Area Node — Login</title>
+  <meta name="description" content="DOUGLAS-BBS — A cybersecurity bulletin board system homage. Write-ups, reports, and terminal notes from Douglas in the Bay Area.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <meta name="theme-color" content="#0a0a0a">
   <style>
@@ -19,231 +19,166 @@
     --font-mono: "Courier New", Courier, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; }
-  body { overflow-x: hidden; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; overflow-x: hidden; }
+  body { padding: 0; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--action); text-decoration: underline; }
-  h1, h2, h3, h4 { color: var(--ink); }
-  h1 { font-size: 2rem; }
-  h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1rem; }
-  h3 { font-size: 1.25rem; color: var(--accent); }
-  p { margin-bottom: 1rem; }
-  .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.85rem; white-space: pre; line-height: 1.2; }
+  h1, h2, h3 { color: var(--ink); }
+  .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.8rem; white-space: pre; line-height: 1; }
   .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-  .card { border: 1px solid var(--border); background: var(--panel); border-radius: 6px; padding: 1rem; margin: 1rem 0; }
-  .card:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,255,255,0.1); }
-  .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; }
-  .photo-placeholder.tall { height: 300px; display: flex; align-items: center; justify-content: center; }
-  .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.5rem 1rem; cursor: pointer; text-decoration: none; }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 1000px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; }
+  .term-header { background: #000; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+  .term-title { color: var(--accent); letter-spacing: 2px; }
+  .term-status { color: var(--muted); font-size: 0.8rem; }
+  .term-body { padding: 1.5rem; }
+  .ansi-banner { font-family: var(--font-mono); color: var(--accent); font-size: 0.65rem; line-height: 1; white-space: pre; margin: 1rem 0; }
+  .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
+  .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
+  .menu-box { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 1rem 0; }
+  .menu-box h3 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin-top: 0; font-size: 1rem; }
+  .menu-item { display: block; margin: 0.35rem 0; padding: 0.2rem 0; }
+  .menu-item kbd { background: #050505; border: 1px solid var(--border); color: var(--accent); padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.5rem; font-size: 0.9rem; }
+  .menu-item b { color: var(--ink); }
+  .bulletin { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 1rem 0; }
+  .bulletin h3 { color: var(--accent); margin-top: 0; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  .bulletin p { color: #cccccc; font-size: 0.9rem; margin: 0.5rem 0; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .info-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; text-align: center; }
+  .info-card .val { color: var(--ink); font-size: 1.3rem; font-weight: bold; display: block; margin-bottom: 0.25rem; }
+  .info-card .lbl { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+  .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.4rem 1rem; font-family: var(--font-mono); cursor: pointer; text-decoration: none; font-size: 0.9rem; }
   .btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
   .btn-action { border-color: var(--action); color: var(--action); }
   .btn-action:hover { background: var(--action); color: #000; box-shadow: 0 0 15px var(--action); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
-  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 1rem 0; }
-  .nav-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-  .logo { font-size: 1.5rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
+  .btn-secondary { border-color: var(--muted); color: var(--muted); }
+  .btn-secondary:hover { background: var(--muted); color: #000; box-shadow: 0 0 10px var(--muted); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 0.5rem 0; }
+  .nav-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+  .logo { font-size: 1.25rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
   .logo span { color: var(--accent); }
-  nav a { color: var(--ink); margin-left: 1.5rem; font-size: 0.9rem; }
+  nav a { color: var(--ink); margin-left: 1.25rem; font-size: 0.85rem; }
   nav a:hover { color: var(--accent); }
-  .hero { text-align: center; padding: 4rem 1rem; border-bottom: 1px solid var(--border); }
-  .hero h1 { font-size: 3rem; margin-bottom: 1rem; letter-spacing: 2px; }
-  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto 2rem; }
-  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-  .fact { text-align: center; }
-  .fact dt { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
-  .fact dd { color: var(--ink); font-size: 1.1rem; margin-top: 0.25rem; }
-  .section-title { font-size: 1.75rem; margin: 2rem 0 1rem; color: var(--ink); border-left: 4px solid var(--accent); padding-left: 0.75rem; }
-  .method-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
-  .step { border: 1px solid var(--border); background: var(--panel); padding: 1rem; border-radius: 4px; position: relative; overflow: hidden; }
-  .step::before { content: attr(data-num); position: absolute; top: -0.5rem; right: -0.5rem; font-size: 2rem; color: rgba(0,255,0,0.05); font-weight: bold; }
-  .step h4 { color: var(--accent); margin-bottom: 0.5rem; }
-  .step p { font-size: 0.9rem; color: #cccccc; margin: 0; }
-  .about-grid { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; margin: 2rem 0; align-items: start; }
-  form { background: var(--panel); border: 1px solid var(--border); padding: 1.5rem; border-radius: 6px; max-width: 500px; }
-  .field { margin-bottom: 1rem; }
-  .field label { display: block; color: var(--accent); font-size: 0.9rem; margin-bottom: 0.25rem; }
-  .field input, .field textarea { width: 100%; background: #050505; border: 1px solid var(--border); color: var(--ink); padding: 0.5rem; font-family: var(--font-mono); border-radius: 3px; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px rgba(0,255,255,0.2); }
-  .field-error { color: #ff4444; font-size: 0.8rem; margin-top: 0.25rem; }
-  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
-  .footer-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
-  footer h4 { color: var(--ink); margin-bottom: 0.75rem; }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); }
   footer a { color: var(--muted); }
   footer a:hover { color: var(--accent); }
-  footer ul { list-style: none; padding: 0; }
-  footer li { margin-bottom: 0.4rem; }
-  .socials { display: flex; gap: 1rem; margin-top: 1rem; }
-  .socials a { color: var(--ink); font-size: 1.5rem; }
-  .socials a:hover { color: var(--accent); }
-  .credits { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; font-size: 0.75rem; color: #555; text-align: center; }
-  .status { margin-top: 0.5rem; color: var(--accent); font-size: 0.9rem; }
+  .stats-line { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+  .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; font-family: var(--font-mono); }
+  .photo-placeholder.tall { height: 280px; display: flex; align-items: center; justify-content: center; }
   @media (max-width: 640px) {
-    .hero h1 { font-size: 2rem; }
-    .about-grid { grid-template-columns: 1fr; }
-    .nav-wrap { flex-direction: column; align-items: flex-start; }
-    nav a { margin-left: 0; margin-top: 0.5rem; }
+    .term-body { padding: 1rem; }
+    .nav-wrap { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    nav a { margin-left: 0; margin-top: 0.4rem; }
   }
   </style>
 </head>
 <body>
 <header>
   <div class="nav-wrap">
-    <a class="logo" href="#top"><span>></span> Douglas</a>
+    <a class="logo" href="#top"><span>></span> DOUGLAS-BBS</a>
     <nav aria-label="Main">
-      <a href="#steps">Method</a>
-      <a href="#people">About</a>
-      <a href="#contact">Contact</a>
-      <a href="bbs/index.html">BBS</a>
+      <a href="#messages">Message Base</a>
+      <a href="#files">File Library</a>
+      <a href="#about">Sysop Info</a>
+      <a href="#contact">Leave Message</a>
+      <a href="#bbs">BBS</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="ascii">
-╔══════════════════════════════════════════════════════════════════╗
-║  ____        _     _           _   _       _ _                   ║
-║ |  _ \  ___ | |__ (_) ___  ___| |_(_) ___ | (_)_ __   __ _       ║
-║ | | | |/ _ \| '_ \| |/ _ \/ __| __| |/ __\| | | '_ \ / _` |      ║
-║ | |_| | (_) | |_) | |  __/ (__| |_| | (__ | | | | | | (_| |      ║
-║ |____/ \___/|_.__//_|\___|\___|\__|_|\___|_|_|_|_| |_|\__,_|      ║
-╚══════════════════════════════════════════════════════════════════╝
-      </div>
-      <h1 id="hero-h">Cybersecurity write-ups and reports<span class="cursor"></span></h1>
-      <p class="t-lead">Network security assessments, vulnerability research and terminal notes from Bay Area, CA. CCST Cybersecurity, Security+ and hands-on endpoint forensics.</p>
-      <div class="hero-actions">
-        <a class="btn btn-action" href="#steps">Method</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-      <div class="facts">
-        <div class="fact"><dt>Certifications</dt><dd>CCST Cybersecurity &bull; Security+ &bull; CCST Networking</dd></div>
-        <div class="fact"><dt>Practice</dt><dd>Wireshark, Burp Suite, Packet Tracer, Linux</dd></div>
-        <div class="fact"><dt>Based in</dt><dd>Bay Area, California</dd></div>
-      </div>
+<main class="wrap">
+  <div class="terminal">
+    <div class="term-header">
+      <div class="term-title">DOUGLAS-BBS v1.04 — Bay Area Node</div>
+      <div class="term-status" id="status">CARRIER: 2400 &bull; 8N1 &bull; CALLER: <span id="caller">4082</span></div>
     </div>
-  </section>
 
-  <section id="steps">
-    <div class="wrap">
-      <h2 class="section-title">How a write-up happens.</h2>
-      <div class="method-steps">
-        <div class="step" data-num="01">
-          <h4>Scope</h4>
-          <p>Set scope and rules of engagement before testing.</p>
-        </div>
-        <div class="step" data-num="02">
-          <h4>Assess</h4>
-          <p>Run traffic analysis and port scans, documenting every finding.</p>
-        </div>
-        <div class="step" data-num="03">
-          <h4>Report</h4>
-          <p>Write findings with evidence and remediation steps, then review with the stakeholder.</p>
-        </div>
+    <div class="term-body">
+      <div class="ansi-banner">
+ ___           ___           ___           ___           ___           ___
+/\  \         /\  \         /\  \         /\  \         /\  \         /\  \
+\:\  \       /::\  \       /::\  \       /::\  \       /::\  \       /::\  \
+ \:\  \     /:/\:\  \     /:/\:\  \     /:/\:\  \     /:/\:\  \     /:/\:\  \
+  \:\  \   /::\~\:\  \   /::\~\:\  \   /::\~\:\  \   /::\~\:\  \   /::\~\:\  \
+   \:\  \ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\
+    \:\__\/:/  \ \:\__\/:/  \ \:\__\/:/  \ \:\__\/:/  \ \:\__\/:/  \ \:\__\ \:\__\
+     \/__/\/__/  \/__/\/__/  \/__/  \/__/  \/__/  \/__/  \/__/  \/__/  \/__/\/__/
       </div>
-      <div class="photo-placeholder tall" style="margin-top:2rem;">Add your photo here: terminal / analysis setup</div>
-      <p style="text-align:center; font-size:1.2rem; color:var(--accent); margin-top:1rem;">One report tells the whole story.</p>
-    </div>
-  </section>
 
-  <section id="people">
-    <div class="wrap">
-      <h2 class="section-title">The practitioner.</h2>
-      <div class="about-grid">
-        <div>
-          <h3>Douglas McCluer, security practitioner</h3>
-          <p>Network Engineering Technology student at Bay Area State University (expected May 2026). Minor in Business Management.</p>
-          <p>Certifications:</p>
-          <ul style="list-style:none; padding:0;">
-            <li style="background:#050505; border:1px solid var(--border); color:var(--ink); padding:0.25rem 0.6rem; border-radius:3px; margin-bottom:0.5rem; display:inline-block; margin-right:0.5rem;">Cisco CCST Networking</li>
-            <li style="background:#050505; border:1px solid var(--border); color:var(--ink); padding:0.25rem 0.6rem; border-radius:3px; margin-bottom:0.5rem; display:inline-block; margin-right:0.5rem;">Cisco CCST Cybersecurity</li>
-            <li style="background:#050505; border:1px solid var(--border); color:var(--ink); padding:0.25rem 0.6rem; border-radius:3px; margin-bottom:0.5rem; display:inline-block; margin-right:0.5rem;">CompTIA A+</li>
-            <li style="background:#050505; border:1px solid var(--border); color:var(--ink); padding:0.25rem 0.6rem; border-radius:3px; margin-bottom:0.5rem; display:inline-block; margin-right:0.5rem;">CompTIA Security+</li>
-          </ul>
-          <p style="margin-top:1rem;">Current: IT Help Desk supporting 50+ lab machines. FIRST Robotics mentor. NETS officer and ISSA Student Chapter event director.</p>
-        </div>
-        <div class="photo-placeholder tall">Add your photo here: portrait / headshot</div>
+      <div class="prompt-line">
+        <span class="prompt">DOUGLAS-BBS&gt;</span> Welcome to DOUGLAS-BBS, Bay Area node.<span class="cursor"></span>
       </div>
-    </div>
-  </section>
 
-  <section id="contact">
-    <div class="wrap">
-      <h2 class="section-title">Contact the practitioner.</h2>
-      <div class="about-grid">
-        <div>
-          <form action="mailto:drmccluer@gmail.com" method="post" enctype="text/plain" novalidate>
-            <div class="field"><label for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field-error" id="f-name-err" hidden>Write the name the message is under.</p></div>
-            <div class="field"><label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-              <p class="field-error" id="f-email-err" hidden>Write an email address with an @.</p></div>
-            <div class="field"><label for="f-subject">Subject</label>
-              <input id="f-subject" name="subject" type="text" autocomplete="off" required aria-describedby="f-subject-err">
-              <p class="field-error" id="f-subject-err" hidden>Write what you want to talk about.</p></div>
-            <div class="btn-row" style="margin-top:1rem;"><button class="btn btn-action" type="submit">Send message</button></div>
-            <p class="status" id="form-status" role="status"></p>
-            <p style="color:#666; font-size:0.8rem; margin-top:0.5rem;">I reply within a day.</p>
-          </form>
-        </div>
-        <div class="photo-placeholder tall">Add your photo here: workspace / terminal</div>
+      <div class="stats-line">
+        <span>User: Guest</span>
+        <span>Time: <span id="clock">00:00:00</span></span>
+        <span>Messages: 12</span>
+        <span>Files: 5</span>
       </div>
+
+      <div class="menu-box">
+        <h3>Main Menu</h3>
+        <div class="menu-item"><kbd>R</b>ead Messages &nbsp;<kbd>P</b>ost Message &nbsp;<kbd>E</b>mail Sysop</div>
+        <div class="menu-item"><kbd>F</b>ile Library &nbsp;<kbd>U</b>pload File &nbsp;<kbd>D</b>ownload File</div>
+        <div class="menu-item"><kbd>C</b>hat (Sysop) &nbsp;<kbd>G</b>oodbye (Logoff)</div>
+        <div class="menu-item"><kbd>S</b>ysop Info &nbsp;<kbd>L</b>ist Users &nbsp;<kbd>N</b>ews</div>
+      </div>
+
+      <div class="bulletin">
+        <h3>System Bulletin</h3>
+        <p><strong>04/14/94</strong> — BBS is online. 2400 baud modem connected. ANSI/ASCII supported.</p>
+        <p><strong>04/13/94</strong> — New file library added. Check the File Library for shareware and ANSI art.</p>
+        <p><strong>04/12/94</strong> — Welcome to DOUGLAS-BBS! This is a small bulletin board system running on a 386DX-40 with 4MB RAM.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="val">Cybersecurity</span>
+          <span class="lbl">Write-ups &amp; Reports</span>
+        </div>
+        <div class="info-card">
+          <span class="val">CCST Cybersecurity</span>
+          <span class="lbl">Security+ &bull; CCST Networking</span>
+        </div>
+        <div class="info-card">
+          <span class="val">Bay Area, CA</span>
+          <span class="lbl">Location</span>
+        </div>
+        <div class="info-card">
+          <span class="val">2400 baud</span>
+          <span class="lbl">Connection Speed</span>
+        </div>
+      </div>
+
+      <div class="photo-placeholder tall">[ Add your photo here: sysop / terminal setup ]</div>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer>
-  <div class="footer-wrap">
-    <div>
-      <div class="logo" style="font-size:1.25rem;"><span>></span> Douglas</div>
-      <p style="color:var(--muted); margin-top:0.5rem;">Cybersecurity write-ups and reports from Bay Area, CA.</p>
-      <div class="socials">
-        <a href="https://linkedin.com/in/douglas-r-mccluer" target="_blank" rel="noreferrer" title="LinkedIn">in</a>
-        <a href="https://github.com/pikaboy511" target="_blank" rel="noreferrer" title="GitHub">/</a>
-      </div>
-    </div>
-    <div>
-      <h4>Method</h4>
-      <ul>
-        <li><a href="#steps">Scope</a></li>
-        <li><a href="#steps">Assess</a></li>
-        <li><a href="#steps">Report</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>About</h4>
-      <ul>
-        <li><a href="#people">Background</a></li>
-        <li><a href="about/index.html">Certifications</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <ul>
-        <li><a href="#contact">Get in touch</a></li>
-        <li><a href="contact/index.html">Contact page</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="credits" style="text-align:center;">
-    No stock photos used — add your own images at the <em>Add your photo here</em> placeholders &bull; <a href="privacy.html">Privacy</a> &bull; <a href="terms.html">Terms</a> &bull; <a href="bbs/index.html">BBS</a>
+  <div style="max-width:1000px; margin:0 auto; padding:0 1rem;">
+    DOUGLAS-BBS &bull; Bay Area, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
+    &copy; 1989-1994 Douglas &bull; All rights reversed &bull;
+    <a href="#contact">Contact Sysop</a> &bull;
+    <a href="privacy.html">Privacy</a> &bull;
+    <a href="terms.html">Terms</a>
   </div>
 </footer>
 
 <script>
-  document.querySelectorAll('form').forEach(form => {
-    form.addEventListener('submit', (e) => {
-      const status = form.querySelector('#form-status');
-      if (status) {
-        status.textContent = 'Transmitting...';
-        setTimeout(() => { status.textContent = 'Transmission complete.'; }, 1500);
-      }
-    });
-  });
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: false });
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  const callerEl = document.getElementById('caller');
+  let caller = parseInt(callerEl.textContent) || 4082;
+  setInterval(() => {
+    callerEl.textContent = ++caller;
+  }, 5000);
 </script>
 </body>
 </html>

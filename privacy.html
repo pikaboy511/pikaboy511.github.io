@@ -3,28 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>[ root@Douglas ] ~/privacy</title>
-  <meta name="description" content="Privacy notice for Douglas — cybersecurity write-ups and reports.">
+  <title>[ DOUGLAS-BBS ] Privacy Policy</title>
+  <meta name="description" content="Privacy policy for DOUGLAS-BBS — no cookies, no tracking, no analytics.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
   <style>
-  :root { --bg: #0a0a0a; --panel: #111111; --ink: #00ff00; --muted: #008800; --accent: #00ffff; --border: #00ff00; --font-mono: "Courier New", Courier, monospace; }
+  :root {
+    --bg: #0a0a0a;
+    --panel: #111111;
+    --ink: #00ff00;
+    --muted: #008800;
+    --accent: #00ffff;
+    --border: #00ff00;
+    --font-mono: "Courier New", Courier, monospace;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; overflow-x: hidden; padding: 2rem 1rem; }
+  body { padding: 2rem 1rem; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--action); text-decoration: underline; }
-  h1 { font-size: 2rem; margin-bottom: 1rem; letter-spacing: 2px; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+  h1 { font-size: 1.5rem; margin-bottom: 1rem; letter-spacing: 2px; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
   p { margin-bottom: 1rem; color: #cccccc; }
   .wrap { max-width: 700px; margin: 0 auto; }
-  .back { margin-top: 2rem; display: inline-block; border: 1px solid var(--ink); color: var(--ink); padding: 0.5rem 1rem; font-family: var(--font-mono); text-decoration: none; }
+  .back { margin-top: 2rem; display: inline-block; border: 1px solid var(--ink); color: var(--ink); padding: 0.5rem 1rem; font-family: var(--font-mono); text-decoration: none; font-size: 0.9rem; }
   .back:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
+  .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
+  .prompt { color: var(--action); font-weight: bold; }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Privacy</h1>
-  <p>This site does not use cookies, analytics, or tracking. The contact form sends email via mailto; no data is stored on a server. LinkedIn and GitHub links open in a new tab and are governed by those services' own privacy policies.</p>
-  <a class="back" href="index.html">&lt; Back to root</a>
+  <div class="prompt-line">
+    <span class="prompt">DOUGLAS-BBS&gt;</span> privacy<span class="cursor" style="display:inline-block;width:8px;height:1rem;background:var(--ink);animation:blink 1s infinite;vertical-align:middle;"></span>
+  </div>
+  <style>
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  </style>
+  <h1>Privacy Policy</h1>
+  <p>This BBS does not use cookies, analytics, or tracking. No visitor data is collected or stored.</p>
+  <p>The contact form sends email via mailto; no data is stored on a server. LinkedIn and GitHub links open in a new tab and are governed by those services' own privacy policies.</p>
+  <p>All messages posted to the message base are public and visible to all callers. Do not post personal information you wish to keep private.</p>
+  <a class="back" href="../index.html">&lt; Back to Main Menu</a>
 </div>
 </body>
 </html>
-
-
