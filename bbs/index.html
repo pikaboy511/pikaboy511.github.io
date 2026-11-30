@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>[ DOUGLAS-BBS ] Message Base</title>
-  <meta name="description" content="DOUGLAS-BBS message base — read and post public messages on the bulletin board.">
+  <title>[ PIKA-BBS ] Message Base</title>
+  <meta name="description" content="PIKA-BBS message base — read and post public messages on the bulletin board.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <meta name="theme-color" content="#0a0a0a">
   <style>
@@ -74,7 +74,7 @@
 <body>
 <header>
   <div class="nav-wrap">
-    <a class="logo" href="../index.html"><span>></span> DOUGLAS-BBS</a>
+    <a class="logo" href="../index.html"><span>></span> PIKA-BBS</a>
     <nav aria-label="Main">
       <a href="../index.html">Main Menu</a>
       <a href="../about/">Sysop Info</a>
@@ -94,7 +94,7 @@
       </div>
 
       <div class="prompt-line">
-        <span class="prompt">DOUGLAS-BBS&gt;</span> read msgs<span class="cursor"></span>
+        <span class="prompt">PIKA-BBS&gt;</span> read msgs<span class="cursor"></span>
       </div>
 
       <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1rem;">12 messages in base. Displaying all messages.</p>
@@ -102,7 +102,7 @@
       <div class="msg-list">
         <div class="msg-header">
           <span>Msg #12 — From: SYSOP &bull; 04/14/94 22:14</span>
-          <span>Subject: Welcome to DOUGLAS-BBS</span>
+          <span>Subject: Welcome to PIKA-BBS</span>
         </div>
         <div class="msg-body">
           <pre id="msg1"></pre>
@@ -149,7 +149,7 @@
 
 <footer>
   <div style="max-width:900px; margin:0 auto; padding:0 1rem;">
-    DOUGLAS-BBS &bull; San Francisco, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
+    PIKA-BBS &bull; San Francisco, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
     <a href="../index.html">&lt; Back to Main Menu</a> &bull;
     <a href="../privacy.html">Privacy</a> &bull;
     <a href="../terms.html">Terms</a>
@@ -174,7 +174,7 @@
     await typeText(bootText, "CONNECT 2400", 30);
     await sleep(500);
     bootText.textContent += "\n";
-    await typeText(bootText, "DOUGLAS-BBS v1.04", 30);
+    await typeText(bootText, "PIKA-BBS v1.04", 30);
     await sleep(400);
     bootText.textContent += "\n";
     await typeText(bootText, "Name: Guest", 40);
@@ -194,7 +194,7 @@
 
   async function typeMessages() {
     const messages = [
-      { id: 'msg1', text: "Welcome to DOUGLAS-BBS! This is a small bulletin board system running on a 386DX-40 with 4MB of RAM and a 2400 baud modem. Feel free to leave messages, upload files, or just hang out in the chat.\n\n- Sysop (Douglas)" },
+      { id: 'msg1', text: "Welcome to PIKA-BBS! This is a small bulletin board system running on a 386DX-40 with 4MB of RAM and a 2400 baud modem. Feel free to leave messages, upload files, or just hang out in the chat.\n\n- Sysop (Douglas)" },
       { id: 'msg2', text: "Cool BBS! How did you get it running? I'm trying to set up one on my Tandy 1000 but having trouble with the FOSSIL driver." },
       { id: 'msg3', text: "Anyone know good red box tones? I'm trying to make free calls from payphones in the Bay Area." },
       { id: 'msg4', text: "That's illegal, knock it off. This board doesn't support illegal activity. Next post like that and your account will be deleted." }

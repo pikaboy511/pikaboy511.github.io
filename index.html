@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>[ DOUGLAS-BBS ] Bay Area Node — Login</title>
-  <meta name="description" content="DOUGLAS-BBS — A cybersecurity bulletin board system homage. Write-ups, reports, and terminal notes from Douglas in the Bay Area.">
+  <title>[ PIKA-BBS ] Bay Area Node — Login</title>
+  <meta name="description" content="PIKA-BBS — A cybersecurity bulletin board system homage. Write-ups, reports, and terminal notes from Douglas in the Bay Area.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <meta name="theme-color" content="#0a0a0a">
   <style>
@@ -97,7 +97,7 @@
 <body>
 <header>
   <div class="nav-wrap">
-    <a class="logo" href="#top"><span>></span> DOUGLAS-BBS</a>
+    <a class="logo" href="#top"><span>></span> PIKA-BBS</a>
     <nav aria-label="Main">
       <a href="bbs/index.html">Message Base</a>
       <a href="about/index.html">Sysop Info</a>
@@ -110,7 +110,7 @@
 <main class="wrap">
   <div class="terminal">
     <div class="term-header">
-      <div class="term-title">DOUGLAS-BBS v1.04 — Bay Area Node</div>
+      <div class="term-title">PIKA-BBS v1.04 — Bay Area Node</div>
       <div class="term-status" id="status">CARRIER: 2400 &bull; 8N1 &bull; CALLER: <span id="caller">4082</span></div>
     </div>
 
@@ -132,7 +132,7 @@
       </div>
 
       <div class="prompt-line">
-        <span class="prompt">DOUGLAS-BBS&gt;</span> Welcome to DOUGLAS-BBS, Bay Area node.<span class="cursor"></span>
+        <span class="prompt">PIKA-BBS&gt;</span> Welcome to PIKA-BBS, Bay Area node.<span class="cursor"></span>
       </div>
 
       <div class="stats-line">
@@ -154,7 +154,7 @@
 
 <footer>
   <div style="max-width:1000px; margin:0 auto; padding:0 1rem;">
-    DOUGLAS-BBS &bull; San Francisco, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
+    PIKA-BBS &bull; San Francisco, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
     <a href="contact/index.html">Contact Sysop</a> &bull;
     <a href="privacy.html">Privacy</a> &bull;
     <a href="terms.html">Terms</a>
@@ -193,7 +193,7 @@
     await typeText(bootText, "CONNECT 2400", 30);
     await sleep(500);
     bootText.textContent += "\n";
-    await typeText(bootText, "DOUGLAS-BBS v1.04", 30);
+    await typeText(bootText, "PIKA-BBS v1.04", 30);
     await sleep(400);
     bootText.textContent += "\n";
     await typeText(bootText, "Name: Guest", 40);
