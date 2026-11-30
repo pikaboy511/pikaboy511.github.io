@@ -41,19 +41,7 @@
   .boot-cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; margin-left: 2px; }
   .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
   .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
-  .writeup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0; }
-  .writeup-card { border: 1px solid var(--border); background: var(--panel); border-radius: 4px; padding: 1rem; margin: 0; opacity: 0; animation: fadeIn 0.6s ease forwards; }
-  .writeup-card:nth-child(2) { animation-delay: 0.2s; }
-  .writeup-card:nth-child(3) { animation-delay: 0.4s; }
-  .writeup-card:nth-child(4) { animation-delay: 0.6s; }
-  .writeup-card h3 { color: var(--accent); margin: 0 0 0.5rem 0; font-size: 1rem; }
-  .writeup-card .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
-  .writeup-card .meta span { margin-right: 1rem; }
-  .writeup-card p { color: #cccccc; font-size: 0.85rem; margin: 0.5rem 0; }
-  .writeup-card .btn { display: inline-block; margin-top: 0.75rem; }
-  .filter-wrap { margin: 1rem 0; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
-  .filter-wrap label { color: var(--accent); font-size: 0.85rem; margin-right: 0.75rem; }
-  .filter-wrap select { background: #050505; border: 1px solid var(--border); color: var(--ink); padding: 0.25rem 0.5rem; font-family: var(--font-mono); border-radius: 3px; font-size: 0.85rem; }
+  .coming-soon { border: 1px solid var(--muted); color: var(--muted); padding: 0.4rem 1rem; font-family: var(--font-mono); font-size: 0.9rem; margin-top: 0.5rem; display: inline-block; cursor: not-allowed; }
   .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; font-family: var(--font-mono); }
   .photo-placeholder.tall { height: 260px; display: flex; align-items: center; justify-content: center; }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 1rem; }
@@ -96,7 +84,7 @@
   <div class="terminal">
     <div class="term-header">
       <div class="term-title">WRITE-UP ARCHIVE — SECURITY REPORTS</div>
-      <div class="term-status" id="status">CARRIER: 2400 &bull; 8N1 &bull; CATEGORY: ALL</div>
+      <div class="term-status" id="status">CARRIER: 2400 &bull; 8N1</div>
     </div>
 
     <div class="term-body">
@@ -109,58 +97,7 @@
         <span class="prompt">DOUGLAS-BBS&gt;</span> list writeups<span class="cursor"></span>
       </div>
 
-      <div class="filter-wrap">
-        <label for="filter-category">Filter by category:</label>
-        <select id="filter-category">
-          <option value="all">All Categories</option>
-          <option value="web">Web Application</option>
-          <option value="network">Network Security</option>
-          <option value="wireless">Wireless</option>
-          <option value="mobile">Mobile</option>
-          <option value="reverse">Reverse Engineering</option>
-          <option value="ctf">CTF / Labs</option>
-        </select>
-      </div>
-
-      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1rem;" id="writeup-count">Write-up reports in archive.</p>
-
-      <div class="writeup-grid" id="writeupGrid">
-        <div class="writeup-card">
-          <h3>SQL Injection Lab — Web App Pentest</h3>
-          <div class="meta"><span>Web</span> <span>04/10/94</span></div>
-          <p>Lab exercise demonstrating SQL injection on a vulnerable login form. Covers UNION-based extraction, error-based enumeration, and parameterized query remediation.</p>
-          <a class="btn btn-action" href="web-vulns/sql-injection-lab.html"><kbd>R</kbd>ead Report</a>
-        </div>
-
-        <div class="writeup-card">
-          <h3>Nmap Network Reconnaissance</h3>
-          <div class="meta"><span>Network</span> <span>04/08/94</span></div>
-          <p>Network scanning lab using Nmap. Documents host discovery, port scanning, service version detection, and NSE scripts for enumerating open services.</p>
-          <a class="coming-soon">Coming Soon</a>
-        </div>
-
-        <div class="writeup-card">
-          <h3>WPA2 Handshake Capture</h3>
-          <div class="meta"><span>Wireless</span> <span>04/05/94</span></div>
-          <p>Wireless security lab capturing WPA2-PSK handshakes with airodump-ng. Covers deauthentication attacks, handshake capture, and offline cracking methodology.</p>
-          <a class="coming-soon">Coming Soon</a>
-        </div>
-
-        <div class="writeup-card">
-          <h3>XSS Reflected — DOM-Based</h3>
-          <div class="meta"><span>Web</span> <span>04/03/94</span></div>
-          <p>Reflected cross-site scripting lab. Documents payload construction, bypass techniques, and Content Security Policy (CSP) mitigations.</p>
-          <a class="coming-soon">Coming Soon</a>
-        </div>
-
-        <div class="writeup-card photo-placeholder">
-          [ Add your photo here: write-up report cover ]
-        </div>
-
-        <div class="writeup-card photo-placeholder">
-          [ Add your photo here: lab setup / terminal ]
-        </div>
-      </div>
+      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1rem;" id="writeup-count">Write-up reports will appear here.</p>
 
       <div style="margin-top:1.5rem; text-align:center;">
         <a class="btn" href="../index.html">&lt; Return to Main Menu</a>
@@ -171,7 +108,7 @@
 
 <footer>
   <div style="max-width:1000px; margin:0 auto; padding:0 1rem;">
-    DOUGLAS-BBS &bull; Bay Area, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
+    DOUGLAS-BBS &bull; San Francisco, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
     &copy; 1989-1994 Douglas &bull; All rights reversed &bull;
     <a href="../index.html">&lt; Back to Main Menu</a> &bull;
     <a href="../privacy.html">Privacy</a> &bull;
@@ -220,3 +157,4 @@
 </script>
 </body>
 </html>
+
