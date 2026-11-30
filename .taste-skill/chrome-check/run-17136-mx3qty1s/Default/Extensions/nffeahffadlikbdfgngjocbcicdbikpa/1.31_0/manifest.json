@@ -1,0 +1,22 @@
+{
+   "background": {
+      "service_worker": "extension-script.js"
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "js": [ "content-script.js" ],
+      "matches": [ "*://*.questdiagnostics.com/*", "*://*.quanumsolutions.com/*", "*://*.qdx.com/*", "*://*.medplus.com/*", "*://localhost/*", "*://127.0.0.1/*" ]
+   } ],
+   "content_security_policy": {
+   },
+   "description": "This extension is a required component of the Quest Quanum® Utilities application.",
+   "icons": {
+      "128": "icon-128.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlNQkJP19yIfpmZ06V4agGMc37ogQUvHUklzhBIa4NFL+aa4fiKCcnNu4CZQZGOjKRGr/cDM4hpwWSY95yp9yopDYx6b0C4MosoICemVxoVoGBMp/q9Nsd/YjLEMQyW8uSVn7Lsh+9RH/7k1UfbPout0Z7Cj6ZGMmKMhFPP9aCJAZYw0c6wlMEGZdyQT6LDNd3E1/YgxobRE7KkRfHvcFYe5gaYhlgeKEPuJoPpt2ggduAYoUHEPu074PfQEbsPNcUE9JU91TNQDDS95mPPuvlxIzcjlhWEM7lf5SiU4beHaegYabz4TXnhn0dZMD8SAgD9FLEzlD9NjE9++CdWiHQwIDAQAB",
+   "manifest_version": 3,
+   "name": "Quest Quanum® Utilities",
+   "permissions": [ "nativeMessaging" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.31"
+}

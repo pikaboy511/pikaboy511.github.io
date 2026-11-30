@@ -1,0 +1,20 @@
+{
+ "palettes": [
+  "blush-sage-slate"
+ ],
+ "types": [
+  "literata"
+ ],
+ "dealt": [
+  "literata",
+  "rethink",
+  "funnel"
+ ],
+ "moments": [
+  {
+   "id": "word-highlight",
+   "at": "2026-11-30T20:46:16.943Z",
+   "seed": "b12c80d8"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_security_policy": {
+      "default-src": "none",
+      "script-src": "self"
+   },
+   "description": "This extension implements routing of URLs from Chromium browsers.",
+   "host_permissions": [ "\u003Call_urls>" ],
+   "icons": {
+      "128": "ppbr-icon128.png",
+      "16": "ppbr-icon16.png",
+      "32": "ppbr-icon32.png",
+      "48": "ppbr-icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6gcQmWLP64CeSNMe6ZxdOX0ynoge9pKCSP7WS+EPtp0dT0kqiIeUSBNgsw/BLk6qoVhTN8Dacp0dsYxvRG+XQYNi653xny1f4hSSP8kMLoTdt+ANAayD9U6xcEe+l98FAT4VU01dfTe0VRMu7ADrmQkwnPjKWxRugVvvncqDRnnlFATWiowpc+9G43g6sPuTCyTjz+xw6p4A8aoxiGM1pT++qI7DYryxljirULt3zriV3RxCQzctE801lCUvQJw3kwycy4oWUKKgqtTzsxUSs151/84FQvkZO0zPOYiYgzkQLdziVVb+pKZBqDO/F8yBsuzqKOCTVkF4xNnbU7JTmwIDAQAB",
+   "manifest_version": 3,
+   "name": "PolicyPak Browser Router Chromium Extension",
+   "permissions": [ "webRequest", "nativeMessaging" ],
+   "short_name": "PPBR Chromium Extension",
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "26.9.0.2"
+}

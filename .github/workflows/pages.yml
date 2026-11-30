@@ -23,12 +23,62 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # ----------------------------------------------------------------------
+      # OPTIONAL: Uncomment and customize these when you add a backend build.
+      # Examples: Node.js, Python, Go, Rust, Docker, etc.
+      #
+      # - name: Setup Node.js
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '22'
+      #     cache: 'npm'
+      #
+      # - name: Install dependencies
+      #   run: npm ci
+      #
+      # - name: Build frontend
+      #   run: npm run build
+      #
+      # - name: Run backend tests
+      #   run: npm test
+      # ----------------------------------------------------------------------
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # --------------------------------------------------------------------------
+  # OPTIONAL: Add a backend deploy job here when you're ready.
+  #
+  # Example targets: Render, Railway, Fly.io, Heroku, VPS (SSH), Docker Hub,
+  # AWS ECS, Google Cloud Run, Azure Container Apps, etc.
+  #
+  # - name: deploy-backend
+  #   needs: deploy
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - run: echo "Add your backend deploy steps here"
+  # --------------------------------------------------------------------------
+
+---
+
+## How to add a backend later
+
+1. **Uncomment the setup/build steps** in the `deploy` job above (Node.js example shown).
+2. **Add a new job** (e.g., `deploy-backend`) for your backend platform:
+   - **Render / Railway / Fly.io**: Add their CLI deploy step with an API key secret.
+   - **VPS**: Add an SSH step (`appleboy/ssh-action`) to pull and restart your service.
+   - **Docker**: Build and push an image, then deploy it.
+3. **Add secrets** in GitHub → Settings → Secrets and variables → Actions:
+   - `BACKEND_API_KEY`, `SSH_PRIVATE_KEY`, `DOCKER_PASSWORD`, etc.
+4. **GitHub Pages is static-only** — it serves HTML/CSS/JS. A backend (API, database, etc.) needs a separate host.

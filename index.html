@@ -1,255 +1,306 @@
 <!doctype html>
-<!-- data-type: service. Deal: palette blush-sage-slate, type literata/Figtree, hero split, nav nav-split,
-     close close-type, footer footer-columns, rhythm space, buttons solid, mark initial.
-     Moment: word-highlight in steps section. -->
-<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>pikaboy511: Cybersecurity write-ups and reports</title>
-  <meta name="description" content="Network security write-ups, vulnerability reports and lab notes from a security practitioner in San Jose, CA.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="pikaboy511: Cybersecurity write-ups and reports">
-  <meta property="og:description" content="Network security write-ups, vulnerability reports and lab notes from a security practitioner in San Jose, CA.">
-  <meta property="og:image" content="share.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#a6b3bc">
-  <meta name="site-kind" content="service">
-  <meta name="page-type" content="service">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/system.css">
-  <link rel="stylesheet" href="assets/ui/cards.css">
-  <link rel="stylesheet" href="assets/ui/base.css">
-  <link rel="stylesheet" href="assets/motion/motion.css">
-  <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-  <link rel="stylesheet" href="assets/layout/layout.css">
-  <link rel="stylesheet" href="assets/icons/icon.css">
+  <title>[ root@pikaboy511 ] ~/cybersecurity-write-ups</title>
+  <meta name="description" content="Network security write-ups, vulnerability reports, and terminal notes from a security practitioner in San Jose, CA.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
   <style>
   :root {
-    --p-bg: #a6b3bc; --p-surface: #b2bdc5; --p-ink: #1c1c1c; --p-muted: #38424a;
-    --p-accent: #2c3620; --p-accent-ink: #e3e2da; --p-action: #2c3620; --p-action-ink: #e3e2da;
-    --p-inv-bg: #2c3620; --p-inv-surface: #39422d; --p-inv-ink: #ffffff; --p-inv-muted: #a8ada3;
-    --p-inv-accent: #ffffff; --p-inv-accent-ink: #2c3620; --p-inv-action: #ffffff; --p-inv-action-ink: #2c3620;
-    --font-display: "Literata", Georgia, serif;
-    --font-text: "Figtree", system-ui, sans-serif;
-    --display-weight: 400;
-    --display-tracking: -0.02em;
-    --display-tracking-xl: -0.026em;
+    --bg: #0a0a0a;
+    --panel: #111111;
+    --ink: #00ff00;
+    --muted: #008800;
+    --accent: #00ffff;
+    --action: #ff00ff;
+    --border: #00ff00;
+    --font-mono: "Courier New", Courier, monospace;
   }
-  .sec-photo { height: 325px; border-radius: var(--r-lg, 20px); overflow: hidden; }
-  .sec-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .card h3 { font: 500 20px/1.3 var(--font-text); letter-spacing: -.01em; color: var(--p-ink); margin: 0 0 8px 0; }
-  .card p { font-size: 16px; line-height: 24px; color: var(--p-ink); margin: 0; }
-  .btn-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
-  .h3-text { font: 500 20px/1.3 var(--font-text); letter-spacing: -.01em; color: var(--p-ink); margin: 0 0 8px 0; }
-  .mark.mark--initial { line-height: 0.85; overflow: hidden; }
-  .foot-logo { display: inline-flex; align-items: center; gap: 8px; font: 500 22px/1 var(--font-display); letter-spacing: -0.02em; margin-left: 0; }
-  .foot-logo .mark { width: 26px; height: 26px; font-size: 15px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; }
+  body { overflow-x: hidden; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--action); text-decoration: underline; }
+  h1, h2, h3, h4 { color: var(--ink); }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+  h3 { font-size: 1.25rem; color: var(--accent); }
+  p { margin-bottom: 1rem; }
+  .ascii { font-family: var(--font-mono); color: var(--muted); font-size: 0.85rem; white-space: pre; line-height: 1.2; }
+  .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  .card { border: 1px solid var(--border); background: var(--panel); border-radius: 6px; padding: 1rem; margin: 1rem 0; }
+  .card:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,255,255,0.1); }
+  .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; }
+  .photo-placeholder.tall { height: 300px; display: flex; align-items: center; justify-content: center; }
+  .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.5rem 1rem; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
+  .btn-action { border-color: var(--action); color: var(--action); }
+  .btn-action:hover { background: var(--action); color: #000; box-shadow: 0 0 15px var(--action); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
+  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 1rem 0; }
+  .nav-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .logo { font-size: 1.5rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
+  .logo span { color: var(--accent); }
+  nav a { color: var(--ink); margin-left: 1.5rem; font-size: 0.9rem; }
+  nav a:hover { color: var(--accent); }
+  .hero { text-align: center; padding: 4rem 1rem; border-bottom: 1px solid var(--border); }
+  .hero h1 { font-size: 3rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto 2rem; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+  .fact { text-align: center; }
+  .fact dt { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+  .fact dd { color: var(--ink); font-size: 1.1rem; margin-top: 0.25rem; }
+  .section-title { font-size: 1.75rem; margin: 2rem 0 1rem; color: var(--ink); border-left: 4px solid var(--accent); padding-left: 0.75rem; }
+  .method-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .step { border: 1px solid var(--border); background: var(--panel); padding: 1rem; border-radius: 4px; position: relative; overflow: hidden; }
+  .step::before { content: attr(data-num); position: absolute; top: -0.5rem; right: -0.5rem; font-size: 2rem; color: rgba(0,255,0,0.05); font-weight: bold; }
+  .step h4 { color: var(--accent); margin-bottom: 0.5rem; }
+  .step p { font-size: 0.9rem; color: #cccccc; margin: 0; }
+  .about-grid { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; margin: 2rem 0; align-items: start; }
+  form { background: var(--panel); border: 1px solid var(--border); padding: 1.5rem; border-radius: 6px; max-width: 500px; }
+  .field { margin-bottom: 1rem; }
+  .field label { display: block; color: var(--accent); font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .field input, .field textarea { width: 100%; background: #050505; border: 1px solid var(--border); color: var(--ink); padding: 0.5rem; border-radius: 3px; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px rgba(0,255,255,0.2); }
+  .field-error { color: #ff4444; font-size: 0.8rem; margin-top: 0.25rem; }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
+  .footer-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+  footer h4 { color: var(--ink); margin-bottom: 0.75rem; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+  footer ul { list-style: none; padding: 0; }
+  footer li { margin-bottom: 0.4rem; }
+  .socials { display: flex; gap: 1rem; margin-top: 1rem; }
+  .socials a { color: var(--ink); font-size: 1.5rem; }
+  .socials a:hover { color: var(--accent); }
+  .credits { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; font-size: 0.75rem; color: #555; text-align: center; }
+  .status { margin-top: 0.5rem; color: var(--accent); font-size: 0.9rem; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .nav-wrap { flex-direction: column; align-items: flex-start; }
+    nav a { margin-left: 0; margin-top: 0.5rem; }
+  }
   </style>
-  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-  <script src="assets/backgrounds/backgrounds.js"></script>
-  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-  <link rel="modulepreload" href="assets/moments/moments.js">
-  <link rel="modulepreload" href="assets/moments/lib.js">
-  <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<!-- type: service
-     deal: hero split, nav nav-split, close close-type, footer footer-columns, rhythm space, buttons solid, mark initial
-     moments: word-highlight (steps) -->
-<header class="nav nav-split">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">P</span>pikaboy511</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#work">Write-ups</a></div>
-      <div class="nav__item"><a class="nav__link" href="#steps">Method</a></div>
-      <div class="nav__item"><a class="nav__link" href="#people">About</a></div>
-      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#top"><span>></span> pikaboy511</a>
+    <nav aria-label="Main">
+      <a href="#work">Write-ups</a>
+      <a href="#steps">Method</a>
+      <a href="#people">About</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#contact">Get in touch</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="hero">
     <div class="wrap">
-      <div class="hero-text grid hero-split">
-        <div class="hero-copy span-5">
-          <h1 id="hero-h">Cybersecurity write-ups and reports.</h1>
-          <p class="t-lead">Network security assessments, vulnerability research and lab notes from San Jose, CA. CCST Cybersecurity, Security+ and hands-on endpoint forensics.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#work">Read write-ups<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          </div>
-          <dl class="hero-facts">
-            <div><dt>Certifications</dt><dd>CCST Cybersecurity &bull; Security+ &bull; CCST Networking</dd></div>
-            <div><dt>Practice</dt><dd>Wireshark, Burp Suite, Packet Tracer, Linux</dd></div>
-            <div><dt>Based in</dt><dd>San Jose, California</dd></div>
-          </dl>
+      <div class="ascii">
+╔══════════════════════════════════════════════════════════════════╗
+║  ____        _     _           _   _       _ _                   ║
+║ |  _ \  ___ | |__ (_) ___  ___| |_(_) ___ | (_)_ __   __ _       ║
+║ | | | |/ _ \| '_ \| |/ _ \/ __| __| |/ __\| | | '_ \ / _` |      ║
+║ | |_| | (_) | |_) | |  __/ (__| |_| | (__ | | | | | | (_| |      ║
+║ |____/ \___/|_.__//_|\___|\___|\__|_|\___|_|_|_|_| |_|\__,_|      ║
+╚══════════════════════════════════════════════════════════════════╝
+      </div>
+      <h1 id="hero-h">Cybersecurity write-ups and reports<span class="cursor"></span></h1>
+      <p class="t-lead">Network security assessments, vulnerability research and terminal notes from San Jose, CA. CCST Cybersecurity, Security+ and hands-on endpoint forensics.</p>
+      <div class="hero-actions">
+        <a class="btn btn-action" href="#work">Read write-ups</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><dt>Certifications</dt><dd>CCST Cybersecurity &bull; Security+ &bull; CCST Networking</dd></div>
+        <div class="fact"><dt>Practice</dt><dd>Wireshark, Burp Suite, Packet Tracer, Linux</dd></div>
+        <div class="fact"><dt>Based in</dt><dd>San Jose, California</dd></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 class="section-title">What I write about.</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Network security</h3>
+          <p>Traffic analysis, port scanning and misconfiguration findings from Wireshark and Packet Tracer labs.</p>
+          <div class="photo-placeholder">Add your photo here: network assessment workspace</div>
         </div>
-        <div class="hero-visual frame frame--photo span-6 start-7">
-          <img class="frame__img" src="assets/photos/img/m108358720-2400.webp" alt="Workspace with laptop and notebook, natural daylight" fetchpriority="high" data-source="library" data-subject="security workspace" sizes="(max-width: 639px) 342px, 50vw">
+        <div class="card">
+          <h3>Web application security</h3>
+          <p>XSS, injection and client-side vulnerabilities documented in the HACKICORP assessment report.</p>
+          <div class="photo-placeholder">Add your photo here: web app testing setup</div>
+        </div>
+        <div class="card">
+          <h3>Endpoint forensics</h3>
+          <p>Malware and ransomware remediation, persistence hunting and same-day Tier 1 triage.</p>
+          <div class="photo-placeholder">Add your photo here: endpoint forensics</div>
+        </div>
+        <div class="card">
+          <h3>IoT and device security</h3>
+          <p>IoT network topology design with temperature readout scripts and security hardening for realistic scenarios.</p>
+          <div class="photo-placeholder">Add your photo here: IoT topology / robotics</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="services" aria-labelledby="services-h" style="--h: 1">
+  <section id="work">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-h">What I write about.</h2>
+      <h2 class="section-title">Featured write-ups.</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>HACKICORP vulnerability report</h3>
+          <p>Security assessment of a fictional company across host, network and application layers.</p>
+          <div class="photo-placeholder tall">Add your photo here: HACKICORP report cover</div>
+          <a class="btn" href="write-ups/sample-writeup/index.html">Read report &gt;</a>
+        </div>
+        <div class="card">
+          <h3>IoT network topology</h3>
+          <p>End-to-end IoT device connectivity across the network, with a temperature readout script.</p>
+          <div class="photo-placeholder tall">Add your photo here: IoT device and laptop</div>
+        </div>
+        <div class="card">
+          <h3>CCST Cybersecurity study notes</h3>
+          <p>Lab findings from endpoint security, malware remediation and network hardening practice.</p>
+          <div class="photo-placeholder tall">Add your photo here: CCST study materials</div>
+        </div>
+        <div class="card">
+          <h3>Robotics debugging log</h3>
+          <p>FIRST Robotics mentorship: debugging object-oriented code and device communications.</p>
+          <div class="photo-placeholder tall">Add your photo here: robotics workspace</div>
+        </div>
       </div>
-      <div class="grid grid--top fill">
-        <div class="span-6">
-          <div class="card card--row">
-            <h3>Network security</h3>
-            <p>Traffic analysis, port scanning and misconfiguration findings from Wireshark and Packet Tracer labs.</p>
-            <div class="panel"><img class="frame__img" src="assets/photos/img/m11317510-2400.webp" alt="Network assessment workspace" loading="lazy" data-source="library" data-subject="network assessment" sizes="(max-width: 639px) 342px, 50vw"></div>
-          </div>
-          <div class="card card--row">
-            <h3>Web application security</h3>
-            <p>XSS, injection and client-side vulnerabilities documented in the HACKICORP assessment report.</p>
-            <div class="panel"><img class="frame__img" src="assets/photos/img/m117663639-2400.webp" alt="IoT device and laptop on desk" loading="lazy" data-source="library" data-subject="IoT device" sizes="(max-width: 639px) 342px, 50vw"></div>
-          </div>
+      <p style="text-align:center; margin-top:2rem;"><a class="btn btn-action" href="write-ups/index.html">Read full archive &gt;</a></p>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <h2 class="section-title">How a write-up happens.</h2>
+      <div class="method-steps">
+        <div class="step" data-num="01">
+          <h4>Scope</h4>
+          <p>Set scope and rules of engagement before testing.</p>
         </div>
-        <div class="span-6 start-7 sec-photo">
-          <img src="assets/photos/img/m130857602-2400.webp" alt="Certificate and study materials" loading="lazy" data-source="library" data-subject="certification" sizes="(max-width: 639px) 342px, 50vw">
+        <div class="step" data-num="02">
+          <h4>Assess</h4>
+          <p>Run traffic analysis and port scans, documenting every finding.</p>
         </div>
+        <div class="step" data-num="03">
+          <h4>Report</h4>
+          <p>Write findings with evidence and remediation steps, then review with the stakeholder.</p>
+        </div>
+      </div>
+      <div class="photo-placeholder tall" style="margin-top:2rem;">Add your photo here: terminal / analysis setup</div>
+      <p style="text-align:center; font-size:1.2rem; color:var(--accent); margin-top:1rem;">One report tells the whole story.</p>
+    </div>
+  </section>
+
+  <section id="people">
+    <div class="wrap">
+      <h2 class="section-title">The practitioner.</h2>
+      <div class="about-grid">
+        <div>
+          <h3>Douglas McCluer, security practitioner</h3>
+          <p>Network Engineering Technology student at San Jose State University (expected May 2026). Minor in Business Management.</p>
+          <p>Certifications:</p>
+          <ul style="list-style:none; padding:0;">
+            <li style="background:#050505; border:1px solid var(--border); color:var(--ink); padding:0.25rem 0.6rem; border-radius:3px; margin-bottom:0.5rem; display:inline-block; margin-right:0.5rem;">Cisco CCST Networking</li>
+            <li style="background:#050505; border:1px solid var(--border); color:var(--ink); padding:0.25rem 0.6rem; border-radius:3px; margin-bottom:0.5rem; display:inline-block; margin-right:0.5rem;">Cisco CCST Cybersecurity</li>
+            <li style="background:#050505; border:1px solid var(--border); color:var(--ink); padding:0.25rem 0.6rem; border-radius:3px; margin-bottom:0.5rem; display:inline-block; margin-right:0.5rem;">CompTIA A+</li>
+            <li style="background:#050505; border:1px solid var(--border); color:var(--ink); padding:0.25rem 0.6rem; border-radius:3px; margin-bottom:0.5rem; display:inline-block; margin-right:0.5rem;">CompTIA Security+</li>
+          </ul>
+          <p style="margin-top:1rem;">Current: IT Help Desk at SJSU supporting 50+ lab machines. FIRST Robotics mentor. NETS officer and ISSA Student Chapter event director.</p>
+        </div>
+        <div class="photo-placeholder tall">Add your photo here: portrait / headshot</div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-h" style="--h: 1">
+  <section id="contact">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="work-h">Featured write-ups.</h2>
-      </div>
-      <div class="grid grid--top fill">
-        <div class="span-6">
-          <div class="card card--row">
-            <h3>HACKICORP vulnerability report</h3>
-            <p>Security assessment of a fictional company across host, network and application layers.</p>
-            <div class="panel"><img class="frame__img" src="assets/photos/img/m11317510-2400.webp" alt="Network assessment workspace" loading="lazy" data-source="library" data-subject="network assessment" sizes="(max-width: 639px) 342px, 50vw"></div>
-          </div>
-          <div class="card card--row">
-            <h3>CCST Cybersecurity study notes</h3>
-            <p>Lab findings from endpoint security, malware remediation and network hardening practice.</p>
-            <div class="panel"><img class="frame__img" src="assets/photos/img/m130857602-2400.webp" alt="Certificate and study materials" loading="lazy" data-source="library" data-subject="certification" sizes="(max-width: 639px) 342px, 50vw"></div>
-          </div>
-          <a class="btn-link link" href="write-ups/">Read the archive</a>
+      <h2 class="section-title">Contact the practitioner.</h2>
+      <div class="about-grid">
+        <div>
+          <form action="mailto:drmccluer@gmail.com" method="post" enctype="text/plain" novalidate>
+            <div class="field"><label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field-error" id="f-name-err" hidden>Write the name the message is under.</p></div>
+            <div class="field"><label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field-error" id="f-email-err" hidden>Write an email address with an @.</p></div>
+            <div class="field"><label for="f-subject">Subject</label>
+              <input id="f-subject" name="subject" type="text" autocomplete="off" required aria-describedby="f-subject-err">
+              <p class="field-error" id="f-subject-err" hidden>Write what you want to talk about.</p></div>
+            <div class="btn-row" style="margin-top:1rem;"><button class="btn btn-action" type="submit">Send message</button></div>
+            <p class="status" id="form-status" role="status"></p>
+            <p style="color:#666; font-size:0.8rem; margin-top:0.5rem;">I reply within a day.</p>
+          </form>
         </div>
-        <div class="span-6 start-7 sec-photo">
-          <img src="assets/photos/img/m117663639-2400.webp" alt="IoT device and laptop on desk" loading="lazy" data-source="library" data-subject="IoT device" sizes="(max-width: 639px) 342px, 50vw">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="steps" aria-labelledby="steps-h" style="--h: 1">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="steps-h">How a write-up happens.</h2>
-      </div>
-      <div class="grid grid--top fill">
-        <ul class="rows span-6">
-          <li tabindex="0"><span>Scope</span><p>Set scope and rules of engagement before testing.</p></li>
-          <li tabindex="0"><span>Assess</span><p>Run traffic analysis and port scans, documenting every finding.</p></li>
-          <li tabindex="0"><span>Report</span><p>Write findings with evidence and remediation steps, then review with the stakeholder.</p></li>
-        </ul>
-        <div class="span-6 start-7 sec-photo">
-          <img src="assets/photos/img/m138547195-2400.webp" alt="Analyst reviewing logs on a laptop" loading="lazy" data-source="library" data-subject="security analysis" sizes="(max-width: 639px) 342px, 50vw">
-        </div>
-      </div>
-      <p class="t-stat" id="steps-moment">One report tells the whole story.</p>
-    </div>
-  </section>
-
-  <section class="section" id="people" aria-labelledby="people-h" style="--h: 1">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="people-h">Background.</h2>
-      </div>
-      <div class="grid fill">
-        <div class="span-6">
-          <h3 class="h3-text">Douglas McCluer, security practitioner</h3>
-          <p class="t-lead">Network Engineering Technology student at San Jose State University, IT help desk assistant and cybersecurity practitioner. CCST Networking, CCST Cybersecurity and CompTIA Security+ certified.</p>
-          <p>Current: IT Help Desk at SJSU supporting 50+ lab machines. FIRST Robotics mentor. NETS officer and ISSA Student Chapter event director.</p>
-        </div>
-        <div class="span-6 start-7 sec-photo">
-          <img src="assets/photos/img/m147143894-2400.webp" alt="Study desk with laptop and notebook" loading="lazy" data-source="library" data-subject="study workspace" sizes="(max-width: 639px) 342px, 50vw">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="contact" aria-labelledby="contact-h" style="--h: 1">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="contact-h">Contact the practitioner.</h2>
-      </div>
-      <div class="grid grid--top fill">
-        <form class="form span-6" action="mailto:hello@pikaboy511.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your message is on its way. I reply within a day." novalidate>
-          <div class="field"><label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>Write the name the message is under.</p></div>
-          <div class="field"><label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
-          <div class="field"><label for="f-subject">Subject</label>
-            <input id="f-subject" name="subject" type="text" autocomplete="off" required aria-describedby="f-subject-err">
-            <p class="field__error" id="f-subject-err" hidden>Write what you want to talk about.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Send message</button></div>
-          <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">I reply within a day.</p>
-        </form>
-        <div class="span-6 start-7 sec-photo">
-          <img src="assets/photos/img/m155271467-2400.webp" alt="Portrait placeholder" loading="lazy" data-source="library" data-subject="portrait" sizes="(max-width: 639px) 342px, 50vw">
-        </div>
+        <div class="photo-placeholder tall">Add your photo here: workspace / terminal</div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer-columns" id="footer" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Contact the practitioner.</h2>
-        <p>Email is best. I reply within a day.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#contact">Send message<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4">
-          <a class="foot-logo" href="#top"><span class="mark mark--initial" aria-hidden="true">P</span>pikaboy511</a>
-          <p class="footer__lede">Cybersecurity write-ups and reports from San Jose, CA.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Write-ups</h3><ul><li><a href="#work">Featured</a></li><li><a href="write-ups/">Archive</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#people">Background</a></li><li><a href="about/">Certifications</a></li></ul></div>
-        <div class="span-4 footer__col"><h3>Contact</h3><ul><li><a href="#contact">Get in touch</a></li><li><a href="contact/">Contact page</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 pikaboy511 &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></span>
-        <div class="socials"></div>
-        <a class="credits" href="credits.html">Photographs via Wikimedia Commons and Unsplash stand-ins</a>
+<footer>
+  <div class="footer-wrap">
+    <div>
+      <div class="logo" style="font-size:1.25rem;"><span>></span> pikaboy511</div>
+      <p style="color:var(--muted); margin-top:0.5rem;">Cybersecurity write-ups and reports from San Jose, CA.</p>
+      <div class="socials">
+        <a href="https://linkedin.com/in/douglas-r-mccluer" target="_blank" rel="noreferrer" title="LinkedIn">in</a>
+        <a href="https://github.com/pikaboy511" target="_blank" rel="noreferrer" title="GitHub">/</a>
       </div>
     </div>
+    <div>
+      <h4>Write-ups</h4>
+      <ul>
+        <li><a href="#work">Featured</a></li>
+        <li><a href="write-ups/index.html">Archive</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>About</h4>
+      <ul>
+        <li><a href="#people">Background</a></li>
+        <li><a href="about/index.html">Certifications</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Get in touch</a></li>
+        <li><a href="contact/index.html">Contact page</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="credits" style="text-align:center;">
+    No stock photos used — add your own images at the <em>Add your photo here</em> placeholders &bull; <a href="privacy.html">Privacy</a> &bull; <a href="terms.html">Terms</a>
   </div>
 </footer>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', (e) => {
+      const status = form.querySelector('#form-status');
+      if (status) {
+        status.textContent = 'Transmitting...';
+        setTimeout(() => { status.textContent = 'Transmission complete.'; }, 1500);
+      }
+    });
+  });
+</script>
 </body>
 </html>
-
