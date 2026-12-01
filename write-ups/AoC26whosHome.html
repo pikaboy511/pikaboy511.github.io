@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>[ PIKA-BBS ] Advent of Code 2026 — Who's Home</title>
-  <meta name="description" content="Advent of Code 2026 Who's Home write-up — locating the hidden terminal in the holiday network.">
+  <title>[ PIKA-BBS ] Your Report Title</title>
+  <meta name="description" content="Brief description of your write-up report.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <meta name="theme-color" content="#0a0a0a">
   <style>
@@ -85,8 +85,8 @@
 <main class="wrap">
   <div class="terminal">
     <div class="term-header">
-      <div class="term-title">WRITE-UP — ADVENT OF CODE 2026 — WHO'S HOME</div>
-      <div class="term-status" id="status">CARRIER: 2400 &bull; 8N1 &bull; CATEGORY: WEB</div>
+      <div class="term-title">Advent of Code 2026 - Who's Home?</div>
+      <div class="term-status" id="status">CARRIER: 2400 &bull; 8N1 &bull; CATEGORY: Active Directory / LDAP</div>
     </div>
 
     <div class="term-body">
@@ -96,24 +96,20 @@
       </div>
 
       <div class="prompt-line">
-        <span class="prompt">PIKA-BBS&gt;</span> cat writeups/your-report.html<span class="cursor"></span>
+        <span class="prompt">PIKA-BBS&gt;</span> cat writeups/AoC26whosHome.html<span class="cursor"></span>
       </div>
 
       <div class="writeup-content">
-        <div class="meta"><span>Web</span> <span>12/01/26</span> <span>Author: Douglas</span></div>
+        <div class="meta"><span>Category</span> <span>12/1/26</span> <span>Author: Douglas</span></div>
 
         <h3>Overview</h3>
-        <p>Locating the hidden "Who's Home" terminal on the Advent of Code 2026 holiday network — scanning for the beacon, confirming the host is online, and retrieving the greeting flag.</p>
+        <p>In this investigation, we explore a rougue admin account that was created via active directory and event viewer</p>
 
         <h3>Details</h3>
-        <pre>$ nmap -sP 10.13.37.0/24
-Host 10.13.37.42 is up (0.012s latency).
-MAC Address: DE:AD:BE:EF:00:42 (Unknown)
-$ curl http://10.13.37.42:8080
-AOCDAY26{WHOS_HOME_FOUND}</pre>
+        <pre>On 11/29/2026, a rogue admin account was created in the Active Directory environment. The account was discovered through anomalous account creation and login patterns detected in the event viewer. The threat actor used the alias Betti Dangs of which we derived from event logs and suspicious login attempts at 23:52 much after the office has closed. </pre>
 
         <h3>Remediation</h3>
-        <p>Disable unused beacon services on holiday IoT devices and restrict management interfaces to the internal admin VLAN.</p>
+        <p>The rouge account was disabled and will continued to be investigated on how the threat actor gained access. </p>
 
         <div class="disclaimer"><strong>Disclaimer:</strong> This write-up is for educational and informational purposes only.</div>
 
