@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>[ PIKA-BBS ] Advent of Code 2026 - Helping McSkidy With LLMs</title>
+  <meta name="description" content="How AI and LLMs assist blue teaming in detecting phishing, securing sensors, and guiding defensive security operations.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff00' text-anchor='middle' dominant-baseline='middle'%3E%3EP%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
+  <style>
+  :root {
+    --bg: #0a0a0a;
+    --panel: #111111;
+    --ink: #00ff00;
+    --muted: #008800;
+    --accent: #00ffff;
+    --action: #ff00ff;
+    --border: #00ff00;
+    --font-mono: "Courier New", Courier, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-mono); line-height: 1.6; overflow-x: hidden; }
+  body { padding: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--action); text-decoration: underline; }
+  h1, h2, h3 { color: var(--ink); }
+  h1 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
+  h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin: 1rem 0 0.5rem; }
+  .cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; vertical-align: middle; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .terminal { background: #050505; border: 2px solid var(--border); border-radius: 4px; padding: 0; max-width: 1000px; margin: 1rem auto; box-shadow: 0 0 30px rgba(0,255,0,0.2); overflow: hidden; opacity: 0; transition: opacity 0.5s ease; }
+  .terminal.booted { opacity: 1; }
+  .term-header { background: #000; border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--accent); letter-spacing: 2px; }
+  .term-body { padding: 1.5rem; position: relative; overflow: hidden; }
+  .boot-overlay { position: absolute; inset: 0; background: #050505; z-index: 10; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; }
+  .boot-text { color: var(--ink); font-family: var(--font-mono); white-space: pre; line-height: 1.4; font-size: 0.9rem; text-align: left; max-width: 600px; }
+  .boot-cursor { display: inline-block; width: 8px; height: 1rem; background: var(--ink); animation: blink 1s infinite; margin-left: 2px; }
+  .prompt-line { display: flex; align-items: baseline; margin: 1rem 0; }
+  .prompt { color: var(--action); font-weight: bold; font-size: 1.1rem; }
+  .writeup-content { margin: 1rem 0; opacity: 0; animation: fadeIn 0.6s ease forwards; }
+  .writeup-content h3 { color: var(--accent); margin-top: 0; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  .writeup-content p { color: #cccccc; font-size: 0.85rem; margin: 0.5rem 0; }
+  pre { background: #050505; border: 1px solid var(--border); border-radius: 3px; padding: 0.75rem; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap; margin: 0.5rem 0; }
+  .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+  .meta span { margin-right: 1rem; }
+  .disclaimer { border: 1px solid var(--border); background: #050505; border-radius: 4px; padding: 1rem; margin: 1rem 0; font-size: 0.8rem; color: var(--muted); opacity: 0; animation: fadeIn 0.6s ease forwards; animation-delay: 0.4s; }
+  .photo-placeholder { border: 2px dashed var(--border); background: #050505; border-radius: 4px; padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; font-family: var(--font-mono); }
+  .photo-placeholder.tall { height: 260px; display: flex; align-items: center; justify-content: center; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+  header { position: sticky; top: 0; background: #050505; border-bottom: 1px solid var(--border); z-index: 50; padding: 0.5rem 0; }
+  .nav-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+  .logo { font-size: 1.25rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: 2px; }
+  .logo span { color: var(--accent); }
+  nav a { color: var(--ink); margin-left: 1.25rem; font-size: 0.85rem; }
+  nav a:hover { color: var(--accent); }
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem; margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; font-family: var(--font-mono); opacity: 0; animation: fadeIn 0.8s ease forwards; animation-delay: 0.8s; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+  .btn { display: inline-block; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 0.4rem 1rem; font-family: var(--font-mono); cursor: pointer; text-decoration: none; font-size: 0.9rem; margin-top: 0.5rem; }
+  .btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 15px var(--ink); }
+  @media (max-width: 640px) {
+    .term-body { padding: 1rem; }
+    .nav-wrap { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    nav a { margin-left: 0; margin-top: 0.4rem; }
+  }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="../index.html"><span>></span> PIKA-BBS</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Main Menu</a>
+      <a href="../about/">Sysop Info</a>
+      <a href="../contact/index.html">Leave Message</a>
+      <a href="index.html">Write-ups / Reports</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="terminal">
+    <div class="term-header">
+      <div class="term-title">Advent of Code 2026 - Helping McSkidy With LLMs</div>
+      <div class="term-status" id="status">CARRIER: 2400 &bull; 8N1 &bull; CATEGORY: AI / BLUE TEAMING</div>
+    </div>
+
+    <div class="term-body">
+      <div class="boot-overlay" id="bootOverlay">
+        <div class="boot-text" id="bootText"></div>
+        <div class="boot-cursor"></div>
+      </div>
+
+      <div class="prompt-line">
+        <span class="prompt">PIKA-BBS&gt;</span> cat writeups/Aoc26hllmAlone.html<span class="cursor"></span>
+      </div>
+
+      <div class="writeup-content">
+        <div class="meta"><span>Category</span> <span>12/06/26</span> <span>Author: Douglas</span></div>
+
+        <h3>Overview</h3>
+        <p>This write-up covers how AI and large language models assist blue teaming in defensive security operations — from analyzing phishing emails and guiding multi-stage investigations, to securing lighthouse sensors and identifying attacker exploitation paths. Rather than rushing straight to the answer, AI helps you understand the problem first, better guiding defenders and spotting hallucinations before they lead you astray.</p>
+
+        <h3>Details</h3>
+        <pre>Modern LLMs are trained on millions of documents about different topics, including malicious emails. They can use external search and "Google" questions to get up-to-date information. For internal knowledge, LLMs can be integrated with Google Drive, Gmail, Teams, and many other apps to look for answers.
+
+In the Wareville Harbour scenario, AI-assisted multi-stage prompting helped uncover how the harbour operates — what exists there, what to protect first, and how. The approach breaks the investigation into three questions:
+1. What is Wareville harbour?
+2. What services are most critical to protect there?
+3. How can attackers exploit each of these services?
+
+By following multi-stage prompting, defenders learn the full attack surface before acting, which is far better than rushing straight to the answer. This helps guide AI tooling and spot hallucinations — overtrusting AI without knowing the topic is very risky.
+
+On the defensive side, McSkidy analyzed a phishing email that lured all of Wareville into a "fully paid December" scam, then secured a harbour she had never defended before. LLMs can help with many security tasks, and defenders are encouraged to use them in future work.
+
+A sensor hardening walkthrough (DHT-058M) included:
+- Connecting the sensor to programmer console PQ-08
+- Typing "config security" in the console terminal
+- Setting action_on_config_change=alarm, flag_THM{lighthouse_secured}, require_authentication=yes
+- Setting a secure password with "passwd enable"
+
+These steps protect the lighthouse sensor with authentication, trigger alarms on configuration changes, and prevent attackers from misconfiguring it or disabling the radio signal.</pre>
+
+        <h3>Remediation</h3>
+        <p>Use AI as a force multiplier for blue teaming — phishing analysis, asset discovery, and sensor hardening — but always verify AI output manually. Overtrusting AI without understanding the topic is risky. Implement multi-stage prompting to understand the full scope before acting, integrate LLMs with internal knowledge bases (email, docs, chat), and harden all defensive sensors with authentication, alarms on config changes, and strong passwords.</p>
+
+        <div class="disclaimer"><strong>Disclaimer:</strong> This write-up is for educational and informational purposes only.</div>
+
+        <img src="../images/AoCday6hllmAlone.jpeg" alt="AoCday6 hllmAlone AI blue teaming screenshot" style="max-width:100%; border:1px solid var(--border); border-radius:4px; margin:1rem 0;">
+      </div>
+
+      <div style="margin-top:1.5rem; text-align:center;">
+        <a class="btn" href="index.html">&lt; Return to Write-up Archive</a>
+        <a class="btn" href="../index.html">&lt; Return to Main Menu</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div style="max-width:1000px; margin:0 auto; padding:0 1rem;">
+    PIKA-BBS &bull; San Francisco, CA &bull; 2400 baud &bull; 8N1 &bull; ANSI/ASCII<br>
+    <a href="../index.html">&lt; Back to Main Menu</a> &bull;
+    <a href="../privacy.html">Privacy</a> &bull;
+    <a href="../terms.html">Terms</a>
+  </div>
+</footer>
+
+<script>
+  function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+  async function typeText(element, text, speed = 30) {
+    for (let i = 0; i < text.length; i++) {
+      element.textContent += text[i];
+      await sleep(speed);
+    }
+  }
+  async function runBoot() {
+    const bootText = document.getElementById('bootText');
+    const terminal = document.querySelector('.terminal');
+
+    await typeText(bootText, "ATDT 555-0123...", 30);
+    await sleep(600);
+    bootText.textContent += "\n";
+    await typeText(bootText, "CONNECT 2400", 30);
+    await sleep(500);
+    bootText.textContent += "\n";
+    await typeText(bootText, "PIKA-BBS v1.04", 30);
+    await sleep(400);
+    bootText.textContent += "\n";
+    await typeText(bootText, "Name: Guest", 40);
+    await sleep(400);
+    bootText.textContent += "\n";
+    await typeText(bootText, "Password: ********", 40);
+    await sleep(600);
+
+    document.getElementById('bootOverlay').style.opacity = '0';
+    document.getElementById('bootOverlay').style.transition = 'opacity 0.5s ease';
+    setTimeout(() => {
+      document.getElementById('bootOverlay').style.display = 'none';
+      terminal.classList.add('booted');
+    }, 500);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    runBoot();
+  });
+</script>
+</body>
+</html>
